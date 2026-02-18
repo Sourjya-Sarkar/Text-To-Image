@@ -1,5 +1,6 @@
 using BlogManagementSystem.Data;
 using BlogManagementSystem.Models;
+using BlogManagementSystem.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.EntityFrameworkCore;
@@ -14,13 +15,14 @@ builder.Services.AddIdentity<User, Role>(options => {
     options.Password.RequireDigit = false;
 })
 .AddEntityFrameworkStores<BlogManagementDbContext>()
+.AddRoles<Role>() 
 .AddDefaultTokenProviders()
 .AddApiEndpoints();
 
+builder.Services.AddScoped<IRegisterService, RegisterService>();
 
 builder.Services.AddControllersWithViews();
 
-// Register the Swagger generator
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {

@@ -5,17 +5,7 @@ namespace BlogManagementSystem.Models
     public class User : IdentityUser<Guid>
     {
 
-        private string _fullName = string.Empty;
-
-        public string FullName
-        {
-            get => _fullName;
-            set
-            {
-                _fullName = value;
-            }
-        }
-
+        public string FullName { get; set; }
         public DateTime JoinedDate { get; set; } = DateTime.UtcNow;
 
     }
