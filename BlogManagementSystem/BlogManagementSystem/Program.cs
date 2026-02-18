@@ -1,28 +1,23 @@
-using AspNetCore.Identity.Extensions;
 using BlogManagementSystem.Data;
 using BlogManagementSystem.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.EntityFrameworkCore;
-using System.Security.Claims;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddDbContext<AppDbContext>(options =>
+builder.Services.AddDbContext<BlogManagementDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddIdentity<User, Role>(options => {
+    options.SignIn.RequireConfirmedAccount = false;
+    options.Password.RequireDigit = false;
+})
+.AddEntityFrameworkStores<BlogManagementDbContext>()
+.AddDefaultTokenProviders()
+.AddApiEndpoints();
 
-builder.Services.AddIdentityCore<User>()
-    .AddEntityFrameworkStores<AppDbContext>()
-    .AddApiEndpoints();
 
-builder.Services.AddAuthentication(options =>
-{
-    options.DefaultAuthenticateScheme = IdentityConstants.BearerScheme;
-    options.DefaultChallengeScheme = IdentityConstants.BearerScheme;
-    options.DefaultScheme = IdentityConstants.BearerScheme;
-});
-
-builder.Services.AddAuthorization();
 builder.Services.AddControllersWithViews();
 
 // Register the Swagger generator
@@ -38,6 +33,21 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        var context = services.GetRequiredService<BlogManagementDbContext>();
+        context.Database.Migrate();
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "An error occurred while migrating the database.");
+    }
+}
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -52,28 +62,28 @@ else
     app.UseHsts();
 }
 
-app.ApplyMigrations();
-
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
-app.UseRouting(); // Routing must come before Auth
+app.UseRouting();
 
 app.UseAuthentication(); 
-app.UseAuthorization();  
+app.UseAuthorization();
 
-// Endpoints
 app.MapIdentityApi<User>();
 
-app.MapGet("users/me", async (ClaimsPrincipal claims, AppDbContext context) =>
-{
-    var userId = claims.FindFirstValue(ClaimTypes.NameIdentifier);
-    return await context.Users.FindAsync(userId);
-})
-.RequireAuthorization();
+app.MapControllers();
+
+//app.MapGet("users/me", async (ClaimsPrincipal claims, BlogManagementDbContext context) =>
+//{
+//    var userId = claims.FindFirstValue(ClaimTypes.NameIdentifier);
+//    return await context.Users.FindAsync(userId);
+//})
+//.RequireAuthorization();
 
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
 
 app.Run();
