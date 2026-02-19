@@ -10,14 +10,15 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<BlogManagementDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddIdentity<User, Role>(options => {
+builder.Services.AddIdentity<User, Role>(options =>
+{
     options.SignIn.RequireConfirmedAccount = false;
     options.Password.RequireDigit = false;
 })
 .AddEntityFrameworkStores<BlogManagementDbContext>()
-.AddRoles<Role>() 
-.AddDefaultTokenProviders()
-.AddApiEndpoints();
+.AddRoles<Role>()
+.AddDefaultTokenProviders();
+//.AddApiEndpoints();
 
 builder.Services.AddScoped<IRegisterService, RegisterService>();
 
@@ -60,7 +61,7 @@ if (app.Environment.IsDevelopment())
 }
 else 
 {
-    app.UseExceptionHandler("/Home/Error");
+    app.UseExceptionHandler("/Auth/Register");
     app.UseHsts();
 }
 
@@ -72,20 +73,13 @@ app.UseRouting();
 app.UseAuthentication(); 
 app.UseAuthorization();
 
-app.MapIdentityApi<User>();
+//app.MapIdentityApi<User>();
 
 app.MapControllers();
 
-//app.MapGet("users/me", async (ClaimsPrincipal claims, BlogManagementDbContext context) =>
-//{
-//    var userId = claims.FindFirstValue(ClaimTypes.NameIdentifier);
-//    return await context.Users.FindAsync(userId);
-//})
-//.RequireAuthorization();
-
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Auth}/{action=Register}/{id?}");
 
 
 app.Run();

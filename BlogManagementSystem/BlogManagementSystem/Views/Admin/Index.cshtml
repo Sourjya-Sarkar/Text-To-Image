@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Admin Panel";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-danger shadow-sm">
+        <h1 class="display-4">Restricted Access</h1>
+        <p class="lead">Warning: You are currently in the <strong>Administrative Area</strong>.</p>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-body">
+            <h3>Admin Controls</h3>
+            <p>This page is only visible to users with the <strong>Admin</strong> role.</p>
+            <ul class="list-group">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    Manage Users
+                    <a asp-action="ManageUsers" class="btn btn-sm btn-primary">Go</a>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    System Logs
+                    <a asp-action="SystemLogs" class="btn btn-sm btn-info">View</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a asp-controller="Auth" asp-action="Dashboard" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
