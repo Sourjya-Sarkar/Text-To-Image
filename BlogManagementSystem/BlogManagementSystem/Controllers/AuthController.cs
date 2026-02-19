@@ -1,6 +1,5 @@
 ﻿using BlogManagementSystem.DTO;
 using BlogManagementSystem.Models;
-using BlogManagementSystem.Services;
 using BlogManagementSystem.Services.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -35,7 +34,7 @@ namespace BlogManagementSystem.Controllers
                     return RedirectToAction("Dashboard", "Auth");
                 }
 
-                
+
             }
             catch (HttpRequestException ex)
             {
