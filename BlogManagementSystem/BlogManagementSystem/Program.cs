@@ -23,18 +23,15 @@ builder.Services.AddIdentity<User, Role>(options =>
 })
 .AddEntityFrameworkStores<BlogManagementDbContext>()
 .AddRoles<Role>()
-.AddDefaultTokenProviders()
-.AddApiEndpoints();
-#endregion
-
-#region "Repository Registration"
-builder.Services.AddScoped<IContentRepository, ContentRepository>();
+.AddDefaultTokenProviders();
 #endregion
 
 #region "Service Registration"
 builder.Services.AddScoped<IRegisterService, RegisterService>();
 
-builder.Services.AddScoped<IServices, ContentService>();
+builder.Services.AddScoped<IContentService, ContentService>();
+
+builder.Services.AddScoped<IContentRepository, ContentRepository>();
 
 builder.Services.AddControllersWithViews();
 #endregion
@@ -81,7 +78,7 @@ if (app.Environment.IsDevelopment())
 }
 else
 {
-    app.UseExceptionHandler("/Home/Error");
+    app.UseExceptionHandler("/Auth/Register");
     app.UseHsts();
 }
 
@@ -93,20 +90,12 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapIdentityApi<User>();
 
 app.MapControllers();
 
-//app.MapGet("users/me", async (ClaimsPrincipal claims, BlogManagementDbContext context) =>
-//{
-//    var userId = claims.FindFirstValue(ClaimTypes.NameIdentifier);
-//    return await context.Users.FindAsync(userId);
-//})
-//.RequireAuthorization();
-
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Auth}/{action=Register}/{id?}");
 
 #endregion
 

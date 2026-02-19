@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-5 text-center">
+    <h1>Dashboard</h1>
+    <p class="lead">Welcome, @User.Identity.Name!</p>
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="mt-4">
+            <a asp-controller="Admin" asp-action="Index" class="btn btn-danger">
+                Go to Restricted Admin Panel
+            </a>
+        </div>
+    }
+    <hr />
+
+  @*   <form asp-action="Logout" asp-controller="Auth" method="post">
+        <button type="submit" class="btn btn-danger">Logout</button>
+    </form> *@
+</div>

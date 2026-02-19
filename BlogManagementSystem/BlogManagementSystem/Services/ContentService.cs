@@ -5,7 +5,7 @@ using Blog_Management_System.Repository.Interfaces;
 
 namespace Blog_Management_System.Services
 {
-    public class ContentService : IServices
+    public class ContentService : IContentService
     {
         private readonly IContentRepository _contentRepository;
         private readonly IHtmlSanitizer _htmlSanitizer;

@@ -2,7 +2,7 @@
 
 namespace Blog_Management_System.Services.Interfaces
 {
-    public interface IServices
+    public interface IContentService
     {
         public Task<IEnumerable<Content>> GetContentAsync(CancellationToken cancellationToken);
         public Task<Content> GetContentDetailsAsync(Guid Id, CancellationToken cancellationToken);
