@@ -4,6 +4,5 @@ namespace BlogManagementSystem.Models
 {
     public class UserRole : IdentityUserRole<Guid>
     {
-
     }
 }

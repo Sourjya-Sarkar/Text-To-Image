@@ -1,4 +1,5 @@
-﻿using BlogManagementSystem.DTO;
+﻿using BlogManagementSystem.Constants;
+using BlogManagementSystem.DTO;
 using BlogManagementSystem.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -23,11 +24,6 @@ namespace BlogManagementSystem.Controllers
         {
             var users = await _userManager.Users.ToListAsync();
             return View(users);
-        }
-
-        public IActionResult SystemLogs()
-        {
-            return View();
         }
 
         [HttpPost]
@@ -81,6 +77,46 @@ namespace BlogManagementSystem.Controllers
             var result = await _userManager.UpdateAsync(user);
             if (result.Succeeded)
             {
+                return RedirectToAction("ManageUsers");
+            }
+
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError("", error.Description);
+            }
+
+            return View(model);
+        }
+
+
+        [HttpGet]
+        public IActionResult CreateUser()
+        {
+
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateUser(RegisterRequestDto model)
+        {
+            if (!ModelState.IsValid) return View(model);
+
+
+            var user = new User
+            {
+                UserName = model.Email,
+                Email = model.Email,
+                FullName = model.FullName,
+                PhoneNumber = model.PhoneNumber,
+                JoinedDate = DateTime.UtcNow,
+                RoleId = ProjectConstants.MemberRoleId
+            };
+
+            var result = await _userManager.CreateAsync(user, model.Password);
+
+            if (result.Succeeded)
+            {
+                await _userManager.AddToRoleAsync(user, ProjectConstants.MemberRole);
                 return RedirectToAction("ManageUsers");
             }
 

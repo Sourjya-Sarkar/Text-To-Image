@@ -86,15 +86,15 @@ namespace BlogManagementSystem.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("8d28701a-8267-463d-82c8-8a8929e00669"),
-                            ConcurrencyStamp = "8d28701a-8267-463d-82c8-8a8929e00669",
+                            Id = new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"),
+                            ConcurrencyStamp = "6bba9ef1-2fec-44d9-87c2-556f1136bcfd",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
-                            Id = new Guid("46061320-c2d1-4286-8a7e-128c7756f7e8"),
-                            ConcurrencyStamp = "46061320-c2d1-4286-8a7e-128c7756f7e8",
+                            Id = new Guid("c3c251d2-718b-4bfd-be31-445bcb84a991"),
+                            ConcurrencyStamp = "c3c251d2-718b-4bfd-be31-445bcb84a991",
                             Name = "Member",
                             NormalizedName = "MEMBER"
                         });
@@ -150,6 +150,9 @@ namespace BlogManagementSystem.Migrations
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<Guid>("RoleId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
@@ -170,14 +173,16 @@ namespace BlogManagementSystem.Migrations
                         .HasDatabaseName("UserNameIndex")
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
+                    b.HasIndex("RoleId");
+
                     b.ToTable("AspNetUsers", "identity");
 
                     b.HasData(
                         new
                         {
-                            Id = new Guid("2503e155-e26f-43df-b964-4e1d2d568a6f"),
+                            Id = new Guid("c18365ae-e740-41fe-9c79-014c646815eb"),
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "1987b61c-a73d-4263-91d4-65bf19b6e4d3",
+                            ConcurrencyStamp = "cc0c045c-cf23-4f29-b654-793addc6a2e5",
                             Email = "admin@blog.com",
                             EmailConfirmed = true,
                             FullName = "Admin User",
@@ -185,9 +190,10 @@ namespace BlogManagementSystem.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@BLOG.COM",
                             NormalizedUserName = "ADMIN@BLOG.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEH2sy7/pg+zcoGIceP73b47DWwyiJ+ZLVw27qRMwUBHW6h5nm7nNssSMCcCsdrLL7g==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEE7Vk/q+mHCdBCuoGDzIvwqKxZj5aY+arlZU8Qn7HLijcCwsZXWVJcuPQ1pecNwBzQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "793f4bb9-1e71-4dfa-bce9-f7f4b7240545",
+                            RoleId = new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"),
+                            SecurityStamp = "0620ba94-9342-4f38-a9f8-58ce4ab86923",
                             TwoFactorEnabled = false,
                             UserName = "admin@blog.com"
                         });
@@ -279,8 +285,8 @@ namespace BlogManagementSystem.Migrations
                     b.HasData(
                         new
                         {
-                            UserId = new Guid("2503e155-e26f-43df-b964-4e1d2d568a6f"),
-                            RoleId = new Guid("8d28701a-8267-463d-82c8-8a8929e00669")
+                            UserId = new Guid("c18365ae-e740-41fe-9c79-014c646815eb"),
+                            RoleId = new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd")
                         });
                 });
 
@@ -312,6 +318,17 @@ namespace BlogManagementSystem.Migrations
                         .IsRequired();
 
                     b.Navigation("Author");
+                });
+
+            modelBuilder.Entity("BlogManagementSystem.Models.User", b =>
+                {
+                    b.HasOne("BlogManagementSystem.Models.Role", "Role")
+                        .WithMany("Users")
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Role");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
@@ -363,6 +380,11 @@ namespace BlogManagementSystem.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("BlogManagementSystem.Models.Role", b =>
+                {
+                    b.Navigation("Users");
                 });
 
             modelBuilder.Entity("BlogManagementSystem.Models.User", b =>
