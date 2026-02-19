@@ -27,27 +27,19 @@ namespace BlogManagementSystem.Controllers
         [HttpPost]
         public async Task<IActionResult> Register(RegisterRequestDto model)
         {
-            if (!ModelState.IsValid)
+            try
             {
-                return View(model);
+                var result = await _registerService.RegisterUserAsync(model);
+                if (result.Succeeded)
+                {
+                    return RedirectToAction("Dashboard", "Auth");
+                }
+
+                
             }
-
-            var result = await _registerService.RegisterUserAsync(model);
-
-            if (result.Succeeded)
+            catch (HttpRequestException ex)
             {
-                return RedirectToAction("Login");
-            }
-
-            //for debugging
-            foreach (var error in result.Errors)
-            {
-                ModelState.AddModelError(string.Empty, error.Description);
-            }
-
-            foreach (var error in result.Errors)
-            {
-                ModelState.AddModelError(string.Empty, error.Description);
+                ModelState.AddModelError(string.Empty, ex.Message);
             }
 
             return View(model);
