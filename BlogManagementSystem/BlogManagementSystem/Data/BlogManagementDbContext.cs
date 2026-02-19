@@ -10,6 +10,7 @@ namespace BlogManagementSystem.Data
         public BlogManagementDbContext(DbContextOptions<BlogManagementDbContext> options)
             : base(options) { }
 
+        public DbSet<Content> content { get; set; }
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
@@ -49,11 +50,11 @@ namespace BlogManagementSystem.Data
             var adminUser = new User
             {
                 Id = adminUserId,
-                FullName = "Admin User", 
+                FullName = "Admin User",
                 Email = "admin@blog.com",
                 UserName = "admin@blog.com",
                 NormalizedEmail = "ADMIN@BLOG.COM",
-                NormalizedUserName = "ADMIN@BLOG.COM", 
+                NormalizedUserName = "ADMIN@BLOG.COM",
                 EmailConfirmed = true,
                 SecurityStamp = Guid.NewGuid().ToString(),
                 JoinedDate = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc)
@@ -68,6 +69,14 @@ namespace BlogManagementSystem.Data
                 RoleId = adminRoleId,
                 UserId = adminUserId
             });
+            builder.Entity<Content>()
+              .HasKey(e => e.Id);
+
+            builder.Entity<Content>()
+              .HasOne(c => c.Author)
+              .WithMany(u => u.Blogs)
+              .HasForeignKey(c => c.AuthorId)
+              .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

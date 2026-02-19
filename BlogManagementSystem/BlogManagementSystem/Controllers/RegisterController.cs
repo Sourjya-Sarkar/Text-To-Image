@@ -1,5 +1,5 @@
 ﻿using BlogManagementSystem.DTO;
-using BlogManagementSystem.Services;
+using BlogManagementSystem.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BlogManagementSystem.Controllers
