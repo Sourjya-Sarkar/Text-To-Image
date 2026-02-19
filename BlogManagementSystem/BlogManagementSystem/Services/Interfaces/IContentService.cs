@@ -1,0 +1,14 @@
+﻿using BlogManagementSystem.Models;
+
+namespace Blog_Management_System.Services.Interfaces
+{
+    public interface IContentService
+    {
+        public Task<IEnumerable<Content>> GetContentAsync(CancellationToken cancellationToken);
+        public Task<Content> GetContentDetailsAsync(Guid Id, CancellationToken cancellationToken);
+        public Task CreateContentAsync(Content content, CancellationToken cancellationToken);
+        public Task UpdateContentAsync(Content content, CancellationToken cancellationToken);
+        public Task DeleteContentAsync(Guid Id, CancellationToken cancellationToken);
+
+    }
+}
