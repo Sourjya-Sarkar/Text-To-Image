@@ -30,11 +30,13 @@ builder.Services.AddIdentity<User, Role>(options =>
 builder.Services.AddScoped<IRegisterService, RegisterService>();
 
 builder.Services.AddScoped<IContentService, ContentService>();
-
-builder.Services.AddScoped<IContentRepository, ContentRepository>();
-
 builder.Services.AddControllersWithViews();
 #endregion
+
+#region "Repository Registration"
+builder.Services.AddScoped<IContentRepository, ContentRepository>();
+#endregion
+
 
 #region "Services"
 builder.Services.AddEndpointsApiExplorer();
@@ -96,6 +98,14 @@ app.MapControllers();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Auth}/{action=Register}/{id?}");
+
+app.MapControllerRoute(
+    name: "Home",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.MapControllerRoute(
+    name: "Form",
+    pattern: "{controller=Blog}/{action=Create}/{id?}");
 
 #endregion
 

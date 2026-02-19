@@ -1,0 +1,19 @@
+﻿@model IEnumerable<BlogManagementSystem.Models.Content>
+
+@{
+    ViewData["Title"] = "All Blog Posts";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Latest Stories</h1>
+
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        @foreach (var item in Model)
+        {
+            <partial name="_BlogCard" model="item" />
+        }
+    </div>
+</div>
