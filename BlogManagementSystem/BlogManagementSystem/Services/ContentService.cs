@@ -23,7 +23,7 @@ namespace Blog_Management_System.Services
         {
             return await _contentRepository.GetContentById(Id, cancellationToken);
         }
-        public async Task CreateContentAsync(Content content, CancellationToken cancellationToken)
+        public async Task CreateContentAsync(Content content, Guid currentUserId, CancellationToken cancellationToken)
         {
             content.Header = _htmlSanitizer.Sanitize(content.Header);
             content.Body = _htmlSanitizer.Sanitize(content.Body);
@@ -32,6 +32,8 @@ namespace Blog_Management_System.Services
             {
                 content.Id = Guid.NewGuid();
             }
+
+            content.AuthorId = currentUserId;
 
             if (!string.IsNullOrWhiteSpace(content.Name))
             {

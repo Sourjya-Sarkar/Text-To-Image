@@ -1,0 +1,74 @@
+﻿@model BlogManagementSystem.Models.Content;
+
+@{
+    ViewData["Title"] = "Create Project Content";
+}
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h3 class="mb-0">New Project Entry</h3>
+        </div>
+        <div class="card-body">
+            <form asp-controller="Blog" asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Name" class="form-label fw-bold">Name</label>
+                        <input asp-for="Name" class="form-control" placeholder="Internal reference name..." />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Header" class="form-label fw-bold">Header</label>
+                        <textarea asp-for="Header" class="form-control" placeholder="Title [Metadata]"></textarea>
+                        <span asp-validation-for="Header" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Body" class="form-label fw-bold">Document Body</label>
+                    <textarea asp-for="Body" id="BodyEditor" class="form-control"></textarea>
+                    <span asp-validation-for="Body" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Footer" class="form-label fw-bold">Footer (Optional)</label>
+                    <textarea asp-for="Footer" class="form-control" rows="2" placeholder="References or bottom notes..."></textarea>
+                    <span asp-validation-for="Footer" class="text-danger"></span>
+                </div>
+
+                <hr />
+
+                <div class="d-flex gap-2">
+                    <button type="submit" onclick="console.log(document.querySelector('#BodyEditor').value)" class="btn btn-success px-4">Save Project</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            ClassicEditor
+                .create(document.querySelector('#BodyEditor'))
+                .then(editor => {
+                    console.log('CKEditor 5 initialized successfully.');
+                    editor.editing.view.change(writer => {
+                        writer.setStyle('min-height', '300px', editor.editing.view.document.getRoot());
+                    });
+                })
+                .catch(error => {
+                    console.error('Error during initialization:', error);
+                });
+        });
+    </script>
+
+
+}
+
