@@ -1,7 +1,7 @@
 ﻿using BlogManagementSystem.DTO;
 using Microsoft.AspNetCore.Identity;
 
-namespace BlogManagementSystem.Services
+namespace BlogManagementSystem.Services.Interfaces
 {
     public interface IRegisterService
     {
