@@ -8,9 +8,9 @@
 	<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
 	<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-dark bg-dark mb-3 shadow">
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark mb-3 shadow px-4">
             <div class="container-fluid">
                 <a class="navbar-brand" asp-area="" asp-controller="Blog" asp-action="Index">BlogManagementSystem</a>
 
@@ -20,25 +20,20 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
-                     
-
                         @if (User.Identity.IsAuthenticated)
                         {
-                            <li class="nav-item">
-                                <a class="nav-link text-light" asp-controller="Blog" asp-action="Index">Blogs</a>
-                            </li>
-
-                        
-
-                            <li class="nav-item">
-                                <a class="nav-link text-info" asp-controller="Blog" asp-action="Create">+ New Post</a>
-                            </li>
-                        
-
                             @if (User.IsInRole("Admin"))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link text-warning" asp-controller="Admin" asp-action="Index">Admin Panel</a>
+                                    <a class="nav-link btn-admin-sharp mx-2" asp-controller="Admin" asp-action="Index">Admin Panel</a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link btn-create-sharp mx-2" asp-controller="Blog" asp-action="Create">+ New Post</a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link btn-blogs-sharp mx-2" asp-controller="Blog" asp-action="Index">Blogs</a>
                                 </li>
                             }
                         }
@@ -47,24 +42,20 @@
                     <ul class="navbar-nav">
                         @if (User.Identity.IsAuthenticated)
                         {
-                            @* <li class="text-muted fst-italic align-content-center p-2">@Model?.Author?.FullName</li> *@
+                            <img src="~/default-user.png" class="me-2 ms-2" style="width:35px; height:35px; border: 2px solid #212529; border-radius:50%;"
+                                 asp-append-version="true" alt="User Image" />
+                            <li class="nav-item d-flex align-items-center me-3">
+                                <span class="text-light small fw-medium">
+                                    <span style="color: #808080;">@User.Identity.Name?.Split('@')[0]</span>
+                                </span>
+                            </li>
 
                             <li class="nav-item d-flex align-items-center">
-                          
                                 <form class="form-inline" asp-controller="Auth" asp-action="Logout" method="post">
-                                    <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+                                    <button type="submit" class="btn btn-danger btn-sm rounded-0 fw-bold px-3">LOGOUT</button>
                                 </form>
                             </li>
                    
-                        }
-                        else
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-light" asp-controller="Auth" asp-action="Login">Login</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-light" asp-controller="Auth" asp-action="Register">Register</a>
-                            </li>
                         }
                     </ul>
                 </div>
@@ -72,13 +63,13 @@
         </nav>
     </header>
 
-	<div class="container">
+	<div class="container flex-grow-1">
 		<main role="main" class="pb-3">
 			@RenderBody()
 		</main>
 	</div>
 
-    <footer class="border-top footer text-muted mt-5 py-3">
+    <footer class="border-top footer text-muted p-lg-3">
         <div class="container text-center">
             &copy; 2026 - BlogManagementSystem
         </div>

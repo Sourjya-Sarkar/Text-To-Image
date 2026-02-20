@@ -1,12 +1,19 @@
 ﻿@model BlogManagementSystem.Models.Content
 
-<div class="card mb-4 shadow-sm">
+<div class="card border-2 border-2 rounded-0 shadow-sm blog-card-hover mb-4">
     <div class="card-body">
-        <h2 class="card-title">@Model.Header</h2>
-        <p class="text-muted">By @(Model.Author?.UserName ?? "Admin") on @DateTime.Now.ToShortDateString()</p>
-        <div class="card-text">
-            @Html.Raw(Model.Body.Length > 150 ? Model.Body.Substring(0, 150) + "..." : Model.Body)
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="text-uppercase small fw-bold text-primary">Article</span>
         </div>
-        <a asp-action="Details" asp-controller="Blog" asp-route-id="@Model.Id" class="btn btn-primary mt-3">Read More &rarr;</a>
+
+        <h2 class="card-title h4 fw-bold">
+            <a href="#" class="text-decoration-none text-dark">@Model.Header</a>
+        </h2>
+
+        <p class="card-text text-muted">
+            @(Model.Body.Length > 150 ? Model.Body.Substring(0, 150) + "..." : Model.Body)
+        </p>
+
+        <a asp-action="Details" asp-controller="Blog" asp-route-id="@Model.Id" class="btn btn-sharp-dark btn-sm mt-2">Read More &rarr;</a>
     </div>
 </div>

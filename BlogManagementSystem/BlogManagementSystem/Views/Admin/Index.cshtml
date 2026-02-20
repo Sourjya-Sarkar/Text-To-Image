@@ -3,25 +3,48 @@
 }
 
 <div class="container mt-5">
-    <div class="alert alert-danger shadow-sm">
-        <h1 class="display-4">Restricted Access</h1>
-        <p class="lead">Warning: You are currently in the <strong>Administrative Area</strong>.</p>
+
+    <div class="mb-4">
+        <a asp-controller="Auth" asp-action="Dashboard"
+           class="text-decoration-none fw-bold small text-uppercase py-2"
+           style="color: #6c757d; letter-spacing: 1px;">
+            &larr; Back to Dashboard
+        </a>
     </div>
 
-    <div class="card mt-4">
-        <div class="card-body">
-            <h3>Admin Controls</h3>
-            <p>This page is only visible to users with the <strong>Admin</strong> role.</p>
-            <ul class="list-group">
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    Manage Users
-                    <a asp-action="ManageUsers" class="btn btn-sm btn-primary">Go</a>
-                </li>
-            </ul>
+    <div class="p-4 mb-4" style="border-left: 4px solid #dc3545; background-color: #fff5f5; border-radius: 4px;">
+        <h2 class="fw-bold text-uppercase m-0" style="color: #dc3545; font-size: 1.25rem; letter-spacing: 1px;">
+            Restricted Access
+        </h2>
+        <p class="text-muted m-0 small mt-1">Warning: You are currently viewing the Administrative Area.</p>
+    </div>
+
+    <div class="card shadow-sm border-0" style="background-color: #ffffff; border: 1px solid #e0e0e0 !important;">
+        <div class="card-header bg-transparent border-0 pt-4 px-4">
+            <h3 class="fw-bold text-uppercase small" style="letter-spacing: 2px; color: #212529;">
+                Control Terminal
+            </h3>
         </div>
-    </div>
 
-    <div class="mt-3">
-        <a asp-controller="Auth" asp-action="Dashboard" class="btn btn-secondary">Back to Dashboard</a>
+        <div class="card-body px-4 pb-4">
+            <p class="text-muted small mb-4">Select a module below to manage system-wide settings and user permissions.</p>
+
+            <div class="list-group list-group-flush">
+                <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-3" style="border-bottom: 1px solid #f0f0f0;">
+                    <div>
+                        <h6 class="mb-0 fw-bold" style="color: #333;">User Directory</h6>
+                        <small class="text-muted">Edit, delete, or create new system users.</small>
+                    </div>
+                    <a asp-action="ManageUsers"
+                       class="btn btn-sm px-4 fw-bold"
+                       style="background-color: #212529; color: #fff; border-radius: 0; font-size: 0.7rem; letter-spacing: 1px; transition: 0.2s;"
+                       onmouseover="this.style.backgroundColor='#444'; this.style.transform='translateX(5px)';"
+                       onmouseout="this.style.backgroundColor='#212529'; this.style.transform='translateX(0)';">
+                        MANAGE &rarr;
+                    </a>
+                </div>
+
+            </div>
+        </div>
     </div>
 </div>

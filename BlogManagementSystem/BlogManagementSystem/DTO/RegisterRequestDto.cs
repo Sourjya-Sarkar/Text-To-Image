@@ -13,7 +13,7 @@ namespace BlogManagementSystem.DTO
         public string Email { get; set; } = string.Empty;
 
         [Required]
-        [Phone]
+        [MaxLength(10)]
         public string PhoneNumber { get; set; } = string.Empty;
 
         [Required]

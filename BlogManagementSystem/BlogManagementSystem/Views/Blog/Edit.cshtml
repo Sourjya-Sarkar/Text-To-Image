@@ -7,7 +7,7 @@
 <div class="container mt-5">
     <div class="card shadow">
         <div class="card-header bg-dark text-white">
-            <h3 class="mb-0">New Project Entry</h3>
+            <h3 class="mb-0">Edit Blog</h3>
         </div>
         <div class="card-body">
             <form asp-action="Edit" method="post">
@@ -16,7 +16,7 @@
                 <input type="hidden" asp-for="AuthorId" />
                 <div asp-validation-summary="All" class="text-danger"></div>
 
-                <div class="row">
+              
                     <div class="col-md-6 mb-3">
                         <label asp-for="Name" class="form-label fw-bold">Name</label>
                         <input asp-for="Name" class="form-control" placeholder="Internal reference name..." />
@@ -28,8 +28,7 @@
                         <textarea asp-for="Header" class="form-control" placeholder="Title [Metadata]"></textarea>
                         <span asp-validation-for="Header" class="text-danger"></span>
                     </div>
-                </div>
-
+           
                 <div class="mb-3">
                     <label asp-for="Body" class="form-label fw-bold">Document Body</label>
                     <textarea asp-for="Body" id="BodyEditor" class="form-control"></textarea>

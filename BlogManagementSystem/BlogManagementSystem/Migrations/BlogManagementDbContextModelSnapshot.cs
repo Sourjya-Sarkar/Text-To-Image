@@ -182,20 +182,39 @@ namespace BlogManagementSystem.Migrations
                         {
                             Id = new Guid("c18365ae-e740-41fe-9c79-014c646815eb"),
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "cc0c045c-cf23-4f29-b654-793addc6a2e5",
+                            ConcurrencyStamp = "d5733752-65a7-4c67-884b-181b915cd8df",
                             Email = "admin@blog.com",
                             EmailConfirmed = true,
                             FullName = "Admin User",
-                            JoinedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            JoinedDate = new DateTime(2026, 2, 20, 5, 35, 27, 561, DateTimeKind.Utc).AddTicks(3307),
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@BLOG.COM",
                             NormalizedUserName = "ADMIN@BLOG.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEE7Vk/q+mHCdBCuoGDzIvwqKxZj5aY+arlZU8Qn7HLijcCwsZXWVJcuPQ1pecNwBzQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEE/7To7DiNPFKkPVhYdUEufkoNHJQY3nzR0UPrz5yjcHOiyvJtD8+oou0ioZIuGQmQ==",
                             PhoneNumberConfirmed = false,
                             RoleId = new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"),
-                            SecurityStamp = "0620ba94-9342-4f38-a9f8-58ce4ab86923",
+                            SecurityStamp = "940b037f-3ac3-4e25-b382-1cb64b36d7e8",
                             TwoFactorEnabled = false,
                             UserName = "admin@blog.com"
+                        },
+                        new
+                        {
+                            Id = new Guid("be46be6a-511b-46bc-ad06-0efd6ee72647"),
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "f525d16e-c902-4bc5-a464-4c165051feea",
+                            Email = "admin2@blog.com",
+                            EmailConfirmed = true,
+                            FullName = "Secondary Admin User",
+                            JoinedDate = new DateTime(2026, 2, 20, 5, 35, 27, 561, DateTimeKind.Utc).AddTicks(3315),
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ADMIN2@BLOG.COM",
+                            NormalizedUserName = "ADMIN2@BLOG.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEB+9LTNsrM1kiqkBpf7kFsdDdHxvTna5daDKuWGZe2O4Q2MIfy+fEV6jnbUbTZGDDg==",
+                            PhoneNumberConfirmed = false,
+                            RoleId = new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"),
+                            SecurityStamp = "5a871184-f0e0-4710-9a77-45d06ba46296",
+                            TwoFactorEnabled = false,
+                            UserName = "admin2@blog.com"
                         });
                 });
 

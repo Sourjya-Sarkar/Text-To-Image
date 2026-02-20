@@ -1,21 +1,19 @@
-﻿@{
+﻿@using Microsoft.AspNetCore.Identity;
+@using BlogManagementSystem.Models;
+@inject UserManager<User> UserManager;
+@{
     ViewData["Title"] = "Dashboard";
+    var currentUser = await UserManager.GetUserAsync(User);
 }
 
 <div class="container mt-5 text-center">
     <h1>Dashboard</h1>
-    <p class="lead">Welcome, @User.Identity.Name!</p>
-    @if (User.IsInRole("Admin"))
-    {
-        <div class="mt-4">
-            <a asp-controller="Admin" asp-action="Index" class="btn btn-danger">
-                Go to Restricted Admin Panel
-            </a>
-        </div>
-    }
+    <p class="lead">Welcome, @currentUser.FullName</p>
     <hr />
 
     <form asp-action="Index" asp-controller="Blog" method="post">
-        <button type="submit" class="btn btn-outline-dark">Home</button>
+        <button type="submit" class="btn btn-sharp-dark px-3 py-2">
+            See Latest Blogs <span class="ms-2">&rarr;</span>
+        </button>
     </form> 
 </div>
