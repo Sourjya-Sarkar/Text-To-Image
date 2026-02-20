@@ -17,10 +17,14 @@ namespace BlogManagementSystem.Controllers
         }
 
         [AllowAnonymous]
-        public async Task<IActionResult> Index(CancellationToken cancellationtoken)
+        public async Task<IActionResult> Index(int page = 1, CancellationToken cancellationtoken = default)
         {
-            var blogs = await _contentService.GetContentAsync(cancellationtoken);
-            return View(blogs);
+            int pageSize = 3;
+            var (items, totalCount) = await _contentService.GetPagedContentAsync(page, pageSize, cancellationtoken);
+
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+            return View(items);
         }
 
         [AllowAnonymous]
@@ -41,6 +45,8 @@ namespace BlogManagementSystem.Controllers
 
             return View(content);
         }
+
+
         [HttpGet]
         [Authorize(Roles = "Admin")]
         public IActionResult Create() => View();

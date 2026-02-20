@@ -2,6 +2,11 @@
 
 @{
     ViewData["Title"] = Model.Header;
+
+}
+
+@section MetaTags {
+    <meta content="@Model.Header" />
 }
 
 <div class="my-3">
@@ -14,7 +19,7 @@
 
 <article class="mt-5">
     <header class="mb-4">
-        <h1 class="fw-bolder mb-1">@Model.Header</h1>
+        <h1 class="fw-bolder mb-1">@Model.Name</h1>
         <div class="text-muted fst-italic mb-2">Posted by @Model.Author?.FullName</div>
     </header>
 
