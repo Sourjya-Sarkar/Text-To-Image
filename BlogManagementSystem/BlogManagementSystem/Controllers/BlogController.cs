@@ -74,6 +74,7 @@ namespace BlogManagementSystem.Controllers
         }
 
         [HttpGet("Blog/Edit/{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit([FromRoute] Guid id, CancellationToken cancellationtoken)
         {
 
@@ -90,7 +91,7 @@ namespace BlogManagementSystem.Controllers
 
 
         [HttpPost("Blog/Edit/{id}")]
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(Guid id, Content content, CancellationToken cancellationtoken)
         {
             if (id != content.Id)
@@ -111,7 +112,7 @@ namespace BlogManagementSystem.Controllers
         }
 
         [HttpPost("Blog/Delete/{id}")]
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteConfirm(Guid id, CancellationToken cancellationtoken)
         {
             var content = await _contentService.GetContentDetailsAsync(id, cancellationtoken);
