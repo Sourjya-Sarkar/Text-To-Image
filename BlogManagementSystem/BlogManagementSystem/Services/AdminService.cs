@@ -75,5 +75,20 @@ namespace BlogManagementSystem.Services
 
             return await _userManager.DeleteAsync(user);
         }
+
+        public async Task<(IEnumerable<User> Users, int TotalCount)> GetPagedUsersAsync(int page, int pageSize)
+        {
+            var query = _userManager.Users; 
+
+            int totalCount = await query.CountAsync();
+
+            var users = await query
+                .OrderBy(u => u.UserName) 
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            return (users, totalCount);
+        }
     }
 }

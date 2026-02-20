@@ -20,9 +20,6 @@
 
 <div class="d-flex justify-content-end mb-3">
     <a asp-action="CreateUser" class="btn btn-create-sharp px-3 fw-bold">
-       @* style="background-color: #212529; color: #fff; border: 2px solid #212529; border-radius: 0; transition: 0.3s;"
-       onmouseover="this.style.backgroundColor='#ffffff'; this.style.color='#212529'; this.style.boxShadow='4px 4px 0px #0dcaf0';"
-       onmouseout="this.style.backgroundColor='#212529'; this.style.color='#fff'; this.style.boxShadow='none';"> *@
         + ADD NEW USER
     </a>
 </div>
@@ -104,3 +101,25 @@
     </table>
 </div>
 
+
+<div class="d-flex justify-content-between align-items-center mt-4">
+    <div class="small fw-bold text-uppercase text-muted">
+        Page @ViewBag.CurrentPage of @ViewBag.TotalPages
+    </div>
+
+    <div class="pagination-container d-flex gap-2">
+        @if (ViewBag.CurrentPage > 1)
+        {
+            <a asp-action="ManageUsers" asp-route-page="@(ViewBag.CurrentPage - 1)"
+               class="btn btn-sm rounded-0 border-dark fw-bold px-3"
+               style="background-color: #f8f9fa; border: 2px solid #212529;">&larr; PREV</a>
+        }
+
+        @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+        {
+            <a asp-action="ManageUsers" asp-route-page="@(ViewBag.CurrentPage + 1)"
+               class="btn btn-sm rounded-0 border-dark fw-bold px-3"
+               style="background-color: #f8f9fa; border: 2px solid #212529;">NEXT &rarr;</a>
+        }
+    </div>
+</div>

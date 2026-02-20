@@ -16,9 +16,16 @@ namespace BlogManagementSystem.Controllers
         }
         public IActionResult Index() => View();
 
-        public async Task<IActionResult> ManageUsers()
+        public async Task<IActionResult> ManageUsers(int page = 1)
         {
-            var users = await _adminService.GetAllUsersAsync();
+            if (page < 1) page = 1;
+            int pageSize = 3;
+
+            var (users, totalCount) = await _adminService.GetPagedUsersAsync(page, pageSize);
+
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalPages = (int)Math.Ceiling((double)totalCount / pageSize);
+
             return View(users);
         }
 
@@ -101,5 +108,6 @@ namespace BlogManagementSystem.Controllers
             return View(model);
         }
         #endregion
+
     }
 }
