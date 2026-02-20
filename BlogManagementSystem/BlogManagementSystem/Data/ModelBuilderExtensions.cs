@@ -32,17 +32,34 @@ namespace BlogManagementSystem.Data
                 Id = ProjectConstants.AdminUserId,
                 FullName = "Admin User",
                 Email = ProjectConstants.AdminEmail,
-                UserName = ProjectConstants.AdminEmail,
+                UserName = ProjectConstants.AdminEmail.Split('@')[0],
                 RoleId = ProjectConstants.AdminRoleId,
                 NormalizedEmail = ProjectConstants.AdminEmail.ToUpper(),
-                NormalizedUserName = ProjectConstants.AdminEmail.ToUpper(),
+                NormalizedUserName = ProjectConstants.AdminEmail.Split('@')[0].ToUpper(),
                 EmailConfirmed = true,
                 SecurityStamp = Guid.NewGuid().ToString(),
-                JoinedDate = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc)
+                JoinedDate = DateTime.UtcNow
             };
+
+            var secondAdminUser = new User
+            {
+                Id = ProjectConstants.SecondAdminUserId,
+                FullName = "Secondary Admin User",
+                Email = ProjectConstants.SecondAdminEmail,
+                UserName = ProjectConstants.SecondAdminEmail.Split('@')[0],
+                RoleId = ProjectConstants.AdminRoleId,
+                NormalizedEmail = ProjectConstants.SecondAdminEmail.ToUpper(),
+                NormalizedUserName = ProjectConstants.SecondAdminEmail.Split('@')[0].ToUpper(),
+                EmailConfirmed = true,
+                SecurityStamp = Guid.NewGuid().ToString(),
+                JoinedDate = DateTime.UtcNow
+            };
+
             adminUser.PasswordHash = hasher.HashPassword(adminUser, ProjectConstants.AdminPassword);
+            secondAdminUser.PasswordHash = hasher.HashPassword(secondAdminUser, ProjectConstants.SecondAdminPassword);
 
             builder.Entity<User>().HasData(adminUser);
+            builder.Entity<User>().HasData(secondAdminUser);
 
             builder.Entity<IdentityUserRole<Guid>>().HasData(new IdentityUserRole<Guid>
             {

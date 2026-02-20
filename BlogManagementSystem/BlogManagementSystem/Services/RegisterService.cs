@@ -23,7 +23,6 @@ namespace BlogManagementSystem.Services
             var userExists = await _userManager.FindByEmailAsync(model.Email);
             if (userExists != null)
             {
-                //return IdentityResult.Failed(new IdentityError { Description = "User with this email already exists." });
                 throw new HttpRequestException("User with this email already exists", null, System.Net.HttpStatusCode.Conflict);
             }
 
