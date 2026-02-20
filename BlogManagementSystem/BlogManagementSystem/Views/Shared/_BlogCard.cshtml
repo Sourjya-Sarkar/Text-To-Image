@@ -7,6 +7,6 @@
         <div class="card-text">
             @Html.Raw(Model.Body.Length > 150 ? Model.Body.Substring(0, 150) + "..." : Model.Body)
         </div>
-        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-primary mt-3">Read More &rarr;</a>
+        <a asp-action="Details" asp-controller="Blog" asp-route-id="@Model.Id" class="btn btn-primary mt-3">Read More &rarr;</a>
     </div>
 </div>
