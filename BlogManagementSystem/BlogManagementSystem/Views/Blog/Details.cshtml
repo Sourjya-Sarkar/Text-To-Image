@@ -34,10 +34,9 @@
 		</footer>
 	}
 </article>
-	@if (User.IsInRole("Admin"))
+@if (User.IsInRole("Admin"))
 {
 	<div class="my-4">
-
 		<a asp-action="Edit" asp-controller="Blog" asp-route-Id="@Model.Id" class="btn btn-sm fw-bold px-3 me-3"
 		style="background-color: #ffc107; border: 1px solid #212529; border-radius: 0; font-size: 0.75rem; transition: 0.2s;"
 		onmouseover="this.style.backgroundColor='#ffffff'; this.style.boxShadow='3px 3px 0px #212529';"
@@ -55,8 +54,7 @@
 
 	</div>
 }
-
-		@* delete dialog box modal *@
+@* delete dialog box modal *@
 
 		<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
 			<div class="modal-dialog modal-dialog-centered">
