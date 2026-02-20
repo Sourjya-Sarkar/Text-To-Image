@@ -2,58 +2,77 @@
 
 @{
     ViewData["Title"] = Model.Header;
-
 }
 
 @section MetaTags {
-    <meta content="@Model.Header" />
+    <meta name="description" content="@Model.Header" />
 }
 
-<div class="my-3">
-	<a asp-controller="Blog" asp-action="Index"
-	   class="text-decoration-none fw-bold small text-uppercase py-2"
-	   style="color: #6c757d; letter-spacing: 1px;">
-		&larr; Back to List
-	</a>
+<div class="container py-5">
+
+    <div class="mb-4">
+        <a asp-controller="Blog" asp-action="Index"
+           class="text-decoration-none fw-bold small text-uppercase py-2 d-inline-flex align-items-center back-link"
+           style="color: #6c757d; letter-spacing: 1.5px; transition: 0.3s;">
+            <span class="me-2">&larr;</span> Back to List
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-lg mx-auto" style="max-width: 850px; border-radius: 15px; overflow: hidden;">
+
+        <div class="card-header bg-white border-0 pt-5 px-4 px-md-5">
+            <h1 class="display-5 fw-bolder mb-3" style="letter-spacing: -1px; color: #212529;">@Model.Name</h1>
+
+            <div class="d-flex align-items-center mb-4">
+                <div class="rounded-circle bg-dark d-flex align-items-center justify-content-center text-white fw-bold me-3"
+                     style="width: 45px; height: 45px; font-size: 0.9rem;">
+                    @(Model.Author?.FullName?[0].ToString() ?? "A")
+                </div>
+                <div>
+                    <p class="mb-0 fw-bold text-dark">@Model.Author?.FullName</p>
+                    <p class="mb-0 small text-muted fst-italic">Published in @DateTime.Now.ToString("MMMM yyyy")</p>
+                </div>
+            </div>
+            <hr class="opacity-10" />
+        </div>
+
+         @* Body *@
+        <div class="card-body px-4 px-md-5 pb-5">
+            <section class="content-body" style="font-family: 'Georgia', serif; font-size: 1.15rem; line-height: 1.8; color: #333;">
+                @Html.Raw(Model.Body)
+            </section>
+
+            @if (!string.IsNullOrEmpty(Model.Footer))
+            {
+                <footer class="mt-5 p-4 rounded-3" style="background-color: #f8f9fa; border-left: 4px solid #212529;">
+                    <p class="mb-0 fst-italic text-muted">@Model.Footer</p>
+                </footer>
+            }
+        </div>
+
+   
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="card-footer bg-white border-top-0 px-4 px-md-5 pb-5">
+
+                <a asp-action="Edit" asp-controller="Blog" asp-route-Id="@Model.Id" class="btn btn-sm fw-bold px-3 me-3"
+                   style="background-color: #ffc107; border: 1px solid #212529; border-radius: 0; font-size: 0.75rem; transition: 0.2s;"
+                   onmouseover="this.style.backgroundColor='#ffffff'; this.style.boxShadow='3px 3px 0px #212529';"
+                   onmouseout="this.style.backgroundColor='#ffc107'; this.style.boxShadow='none';">EDIT</a>
+
+                <form asp-action="DELETE" asp-route-id="@Model.Id" method="post" style="display:inline;">
+                    <button type="button" class="btn btn-sm fw-bold px-3"
+                            style="background-color: #dc3545; color: #fff; border: 1px solid #212529; border-radius: 0; font-size: 0.75rem; transition: 0.2s;"
+                            onmouseover="this.style.backgroundColor='#ffffff'; this.style.color='#dc3545'; this.style.boxShadow='3px 3px 0px #212529';"
+                            onmouseout="this.style.backgroundColor='#dc3545'; this.style.color='#fff'; this.style.boxShadow='none';"
+                            data-bs-toggle="modal" data-bs-target="#deleteModal">
+                        Delete
+                    </button>
+                </form>
+            </div>
+        }
+    </div>
 </div>
-
-<article class="mt-5">
-    <header class="mb-4">
-        <h1 class="fw-bolder mb-1">@Model.Name</h1>
-        <div class="text-muted fst-italic mb-2">Posted by @Model.Author?.FullName</div>
-    </header>
-
-	<section class="mb-5">
-		@Html.Raw(Model.Body)
-	</section>
-
-	@if (!string.IsNullOrEmpty(Model.Footer))
-	{
-		<footer class="py-5 bg-light px-3">
-			<p>@Model.Footer</p>
-		</footer>
-	}
-</article>
-@if (User.IsInRole("Admin"))
-{
-	<div class="my-4">
-		<a asp-action="Edit" asp-controller="Blog" asp-route-Id="@Model.Id" class="btn btn-sm fw-bold px-3 me-3"
-		style="background-color: #ffc107; border: 1px solid #212529; border-radius: 0; font-size: 0.75rem; transition: 0.2s;"
-		onmouseover="this.style.backgroundColor='#ffffff'; this.style.boxShadow='3px 3px 0px #212529';"
-		onmouseout="this.style.backgroundColor='#ffc107'; this.style.boxShadow='none';">EDIT</a>
-
-		<form asp-action="DELETE" asp-route-id="@Model.Id" method="post" style="display:inline;">
-			<button type="button" class="btn btn-sm fw-bold px-3"
-			style="background-color: #dc3545; color: #fff; border: 1px solid #212529; border-radius: 0; font-size: 0.75rem; transition: 0.2s;"
-			onmouseover="this.style.backgroundColor='#ffffff'; this.style.color='#dc3545'; this.style.boxShadow='3px 3px 0px #212529';"
-			onmouseout="this.style.backgroundColor='#dc3545'; this.style.color='#fff'; this.style.boxShadow='none';"
-			data-bs-toggle="modal" data-bs-target="#deleteModal">
-				Delete
-			</button>
-		</form>
-
-	</div>
-}
 @* delete dialog box modal *@
 
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
