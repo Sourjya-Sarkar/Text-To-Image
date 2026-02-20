@@ -29,13 +29,18 @@ namespace BlogManagementSystem.Controllers
         {
             try
             {
+                if (!ModelState.IsValid)
+                {
+                    return View(model);
+                }
+
                 var result = await _registerService.RegisterUserAsync(model);
                 if (result.Succeeded)
                 {
                     return RedirectToAction("Dashboard", "Auth");
                 }
 
-                
+
             }
             catch (HttpRequestException ex)
             {
@@ -48,23 +53,26 @@ namespace BlogManagementSystem.Controllers
         [HttpPost]
         public async Task<IActionResult> Login(LoginRequestDto model)
         {
-            if (!ModelState.IsValid)
+            try
             {
-                return View(model);
+                if (!ModelState.IsValid)
+                {
+                    return View(model);
+                }
+
+                var result = await _signInManager.PasswordSignInAsync(
+                    model.Email,
+                    model.Password,
+                    isPersistent: false,
+                    lockoutOnFailure: false);
+
+                if (result.Succeeded)
+                {
+                    return RedirectToAction("Dashboard", "Auth");
+                }
             }
+            catch { ModelState.AddModelError(string.Empty, "Invalid login attempt."); }
 
-            var result = await _signInManager.PasswordSignInAsync(
-                model.Email,
-                model.Password,
-                isPersistent: false,
-                lockoutOnFailure: false);
-
-            if (result.Succeeded)
-            {
-                return RedirectToAction("Dashboard", "Auth");
-            }
-
-            ModelState.AddModelError(string.Empty, "Invalid login attempt.");
             return View(model);
         }
 
