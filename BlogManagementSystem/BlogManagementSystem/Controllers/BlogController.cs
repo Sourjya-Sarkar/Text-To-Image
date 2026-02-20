@@ -30,22 +30,16 @@ namespace BlogManagementSystem.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> Details(Guid Id, CancellationToken cancellationToken)
         {
-            if (Id == null)
-            {
-                return NotFound();
-            }
-
             var content = await _contentService.GetContentDetailsAsync(Id, cancellationToken);
-
 
             if (content == null)
             {
-                return NotFound();
+                TempData["ErrorMessage"] = "The requested article was not found.";
+                return RedirectToAction(nameof(Index));
             }
 
             return View(content);
         }
-
 
         [HttpGet]
         [Authorize(Roles = "Admin")]
@@ -82,7 +76,8 @@ namespace BlogManagementSystem.Controllers
 
             if (content == null)
             {
-                return NotFound($"No blog found with ID: {id}");
+                TempData["ErrorMessage"] = "The requested article was not found.";
+                return RedirectToAction(nameof(Index));
             }
 
 
