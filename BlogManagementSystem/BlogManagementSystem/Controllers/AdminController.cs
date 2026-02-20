@@ -22,6 +22,7 @@ namespace BlogManagementSystem.Controllers
             return View(users);
         }
 
+        #region DELETE USER
         [HttpPost]
         public async Task<IActionResult> DeleteUser(string id)
         {
@@ -34,7 +35,9 @@ namespace BlogManagementSystem.Controllers
 
             return RedirectToAction(nameof(ManageUsers));
         }
+        #endregion
 
+        #region EDIT USER
         [HttpGet]
         public async Task<IActionResult> EditUser(string id)
         {
@@ -72,7 +75,9 @@ namespace BlogManagementSystem.Controllers
 
             return View(model);
         }
+        #endregion
 
+        #region CREATE USER
         [HttpGet]
         public IActionResult CreateUser() => View();
 
@@ -95,5 +100,6 @@ namespace BlogManagementSystem.Controllers
 
             return View(model);
         }
+        #endregion
     }
 }

@@ -10,11 +10,11 @@
 }
 
 <div class="my-3">
-    <a asp-controller="Blog" asp-action="Index"
-       class="text-decoration-none fw-bold small text-uppercase py-2"
-       style="color: #6c757d; letter-spacing: 1px;">
-        &larr; Back to List
-    </a>
+	<a asp-controller="Blog" asp-action="Index"
+	   class="text-decoration-none fw-bold small text-uppercase py-2"
+	   style="color: #6c757d; letter-spacing: 1px;">
+		&larr; Back to List
+	</a>
 </div>
 
 <article class="mt-5">
@@ -23,25 +23,56 @@
         <div class="text-muted fst-italic mb-2">Posted by @Model.Author?.FullName</div>
     </header>
 
-    <section class="mb-5">
-        @Html.Raw(Model.Body)
-    </section>
+	<section class="mb-5">
+		@Html.Raw(Model.Body)
+	</section>
 
-    @if (!string.IsNullOrEmpty(Model.Footer))
-    {
-        <footer class="py-5 bg-light px-3">
-            <p>@Model.Footer</p>
-        </footer>
-    }
+	@if (!string.IsNullOrEmpty(Model.Footer))
+	{
+		<footer class="py-5 bg-light px-3">
+			<p>@Model.Footer</p>
+		</footer>
+	}
 </article>
+
+<div class="my-4">
+	<a asp-action="Edit" asp-controller="Blog" asp-route-Id="@Model.Id" class="btn btn-sm fw-bold px-3 me-3"
+	   style="background-color: #ffc107; border: 1px solid #212529; border-radius: 0; font-size: 0.75rem; transition: 0.2s;"
+	   onmouseover="this.style.backgroundColor='#ffffff'; this.style.boxShadow='3px 3px 0px #212529';"
+	   onmouseout="this.style.backgroundColor='#ffc107'; this.style.boxShadow='none';">EDIT</a>
 @if (User.IsInRole("Admin"))
 {
     <a asp-action="Edit" asp-controller="Blog" asp-route-Id="@Model.Id" class="btn btn-success btn-sm rounded-0 fw-bold px-3">EDIT</a>
 
-    <form asp-action="DELETE" asp-route-id="@Model.Id" method="post" style="display:inline;">
-        <button type="submit" class="btn btn-danger btn-sm rounded-0 fw-bold px-3" 
-        onclick="return confirm('Are you sure you want to delete this post?');">
-            Delete
-        </button>
-    </form>
-}
+	<form asp-action="DELETE" asp-route-id="@Model.Id" method="post" style="display:inline;">
+		<button type="button" class="btn btn-sm fw-bold px-3"
+				style="background-color: #dc3545; color: #fff; border: 1px solid #212529; border-radius: 0; font-size: 0.75rem; transition: 0.2s;"
+				onmouseover="this.style.backgroundColor='#ffffff'; this.style.color='#dc3545'; this.style.boxShadow='3px 3px 0px #212529';"
+				onmouseout="this.style.backgroundColor='#dc3545'; this.style.color='#fff'; this.style.boxShadow='none';"
+				data-bs-toggle="modal" data-bs-target="#deleteModal">
+			Delete
+		</button>
+	</form>
+</div>
+@* delete dialog box modal *@
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content rounded-0 border-3" style="border-color: #212529;">
+			<div class="modal-header bg-dark text-white rounded-0">
+				<h5 class="modal-title fw-bold text-uppercase small" id="deleteModalLabel">Confirm Deletion</h5>
+				<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body text-center p-4">
+				<p class="mb-0 fw-bold">Are you sure you want to delete this post?</p>
+				<small class="text-muted">This action cannot be undone.</small>
+			</div>
+			<div class="modal-footer justify-content-center border-0 pb-4">
+				<button type="button" class="btn btn-secondary rounded-0 fw-bold px-4" data-bs-dismiss="modal">CANCEL</button>
+				<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+					<button type="submit" class="btn btn-danger rounded-0 fw-bold px-4">DELETE</button>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>

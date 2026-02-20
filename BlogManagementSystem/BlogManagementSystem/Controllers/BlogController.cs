@@ -16,8 +16,8 @@ namespace BlogManagementSystem.Controllers
             _userManager = userManager;
         }
 
-        [AllowAnonymous]
-        public async Task<IActionResult> Index(int page = 1, CancellationToken cancellationtoken = default)
+        [Authorize]
+        public async Task<IActionResult> Index(CancellationToken cancellationtoken)
         {
             int pageSize = 3;
             var (items, totalCount) = await _contentService.GetPagedContentAsync(page, pageSize, cancellationtoken);
@@ -27,7 +27,7 @@ namespace BlogManagementSystem.Controllers
             return View(items);
         }
 
-        [AllowAnonymous]
+        [Authorize]
         public async Task<IActionResult> Details(Guid Id, CancellationToken cancellationToken)
         {
             var content = await _contentService.GetContentDetailsAsync(Id, cancellationToken);

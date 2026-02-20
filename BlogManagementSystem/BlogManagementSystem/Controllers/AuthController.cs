@@ -1,6 +1,8 @@
 ﻿using BlogManagementSystem.DTO;
 using BlogManagementSystem.Models;
 using BlogManagementSystem.Services.Interfaces;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -18,10 +20,26 @@ namespace BlogManagementSystem.Controllers
         }
 
         [HttpGet]
-        public IActionResult Register() => View();
+        public IActionResult Register()
+        {
+            if (User.Identity.IsAuthenticated)
+            {
+                return RedirectToAction("Dashboard", "Auth");
+            }
+            return View();
+        }
 
         [HttpGet]
-        public IActionResult Login() => View();
+        [AllowAnonymous] 
+        public IActionResult Login()
+        {
+         
+            if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                return RedirectToAction("Dashboard", "Auth");
+            }
+            return View();
+        }
 
         [HttpPost]
         public async Task<IActionResult> Register(RegisterRequestDto model)
@@ -76,10 +94,11 @@ namespace BlogManagementSystem.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
-            await _signInManager.SignOutAsync();
-            return RedirectToAction("Login");
+            await HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
+            return RedirectToAction("Login", "Auth");
         }
 
         [HttpGet]
@@ -87,7 +106,7 @@ namespace BlogManagementSystem.Controllers
         {
             if (!User.Identity.IsAuthenticated)
             {
-                return RedirectToAction("Login");
+                return RedirectToAction("Login", "Auth");
             }
             return View();
         }
