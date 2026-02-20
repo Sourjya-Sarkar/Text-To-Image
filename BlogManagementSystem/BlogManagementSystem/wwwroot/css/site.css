@@ -158,3 +158,13 @@ h1.display-4 {
         height: auto;
         border-radius: 0;
     }
+
+.nav-hover-effect {
+    color: rgba(255,255,255,0.7) !important;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+    border-bottom: 2px solid transparent;
+}
+
+    .nav-hover-effect:hover {
+        color: #ffc107 !important; 
+    }

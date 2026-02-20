@@ -10,49 +10,46 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-dark bg-dark mb-3 shadow px-4">
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark mb-3 shadow-sm px-4 py-2">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Blog" asp-action="Index">BlogManagementSystem</a>
 
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                <a class="navbar-brand fw-bold text-uppercase" style="letter-spacing: 1.5px; font-size: 1.2rem;" asp-area="" asp-controller="Blog" asp-action="Index">
+                    BMS<span style="color: #ffc107;">.</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"  aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-end">
+                    <ul class="navbar-nav align-items-center">
                         @if (User.Identity.IsAuthenticated)
                         {
+                            <li class="nav-item">
+                                <a class="nav-link text-uppercase small fw-bold mx-2 nav-hover-effect" asp-controller="Blog" asp-action="Index" style="letter-spacing: 1px;">Blogs</a>
+                            </li>
+
                             @if (User.IsInRole("Admin"))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link btn-admin-sharp mx-2" asp-controller="Admin" asp-action="Index">Admin Panel</a>
+                                    <a class="nav-link text-uppercase small fw-bold mx-2 nav-hover-effect" asp-controller="Blog" asp-action="Create" style="letter-spacing: 1px;">+ New Post</a>
                                 </li>
-
-                                <li class="nav-item">
-                                    <a class="nav-link btn-create-sharp mx-2" asp-controller="Blog" asp-action="Create">+ New Post</a>
-                                </li>
-
-                                <li class="nav-item">
-                                    <a class="nav-link btn-blogs-sharp mx-2" asp-controller="Blog" asp-action="Index">Blogs</a>
+                                <li class="nav-item me-3">
+                                    <a class="nav-link text-uppercase small fw-bold mx-2 nav-hover-effect" asp-controller="Admin" asp-action="Index" style="letter-spacing: 1px;">Admin Panel</a>
                                 </li>
                             }
-                        }
-                    </ul>
 
-                    <ul class="navbar-nav">
-                        @if (User.Identity.IsAuthenticated)
-                        {
-                            <img src="~/default-user.png" class="me-2 ms-2" style="width:35px; height:35px; border: 2px solid #212529; border-radius:50%;"
-                                 asp-append-version="true" alt="User Image" />
-                            <li class="nav-item d-flex align-items-center me-3">
-                                <span class="text-light small fw-medium">
-                                    <span style="color: #808080;">@User.Identity.Name?.Split('@')[0]</span>
+                            <li class="nav-item d-flex align-items-center border-start ps-3" style="border-color: #444 !important;">
+                                <img src="~/default-user.png" class="me-2" style="width:28px; height:28px; border: 1px solid #666; border-radius:50%; object-fit: cover;"
+                                     asp-append-version="true" alt="User Image" />
+                                <span class="small fw-bold text-uppercase me-3" style="color: #bbb; letter-spacing: 0.5px;">
+                                    @User.Identity.Name?.Split('@')[0]
                                 </span>
                             </li>
 
-                            <li class="nav-item d-flex align-items-center">
+                            <li class="nav-item">
                                 <form class="form-inline" asp-controller="Auth" asp-action="Logout" method="post">
-                                    <button type="submit" class="btn btn-danger btn-sm rounded-0 fw-bold px-3">LOGOUT</button>
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-0 fw-bold px-3" style="font-size: 0.65rem; letter-spacing: 1px;">LOGOUT</button>
                                 </form>
                             </li>
                    
