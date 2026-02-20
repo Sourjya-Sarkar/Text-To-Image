@@ -14,7 +14,6 @@ namespace BlogManagementSystem.Controllers
         {
             _contentService = contentService;
             _userManager = userManager;
-
         }
 
         [AllowAnonymous]
@@ -24,10 +23,12 @@ namespace BlogManagementSystem.Controllers
             return View(blogs);
         }
 
+        [HttpGet]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create() => View();
 
         [HttpPost]
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create(Content content, CancellationToken cancellationtoken)
         {
             ModelState.Remove("Author");
