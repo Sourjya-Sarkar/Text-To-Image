@@ -24,6 +24,7 @@ builder.Services.AddIdentity<User, Role>(options =>
 .AddEntityFrameworkStores<BlogManagementDbContext>()
 .AddRoles<Role>()
 .AddDefaultTokenProviders();
+
 #endregion
 
 #region "Service Registration"
@@ -36,7 +37,6 @@ builder.Services.AddControllersWithViews();
 #region "Repository Registration"
 builder.Services.AddScoped<IContentRepository, ContentRepository>();
 #endregion
-
 
 #region "Services"
 builder.Services.AddEndpointsApiExplorer();
@@ -80,7 +80,7 @@ if (app.Environment.IsDevelopment())
 }
 else
 {
-    app.UseExceptionHandler("/Auth/Register");
+    app.UseExceptionHandler("/Auth/Login");
     app.UseHsts();
 }
 
@@ -92,24 +92,11 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-
 app.MapControllers();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Auth}/{action=Register}/{id?}");
-
-app.MapControllerRoute(
-    name: "Home",
-    pattern: "{controller=Blog}/{action=Index}/{id?}");
-
-//app.MapControllerRoute(
-//    name: "Form",
-//    pattern: "{controller=Blog}/{action=Create}/{id?}");
-
-//app.MapControllerRoute(
-//    name: "Details",
-//    pattern: "{controller=Blog}/{action=Details}/{id?}");
+    pattern: "{controller=Auth}/{action=Dashboard}/{id?}");
 
 #endregion
 

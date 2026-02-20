@@ -16,14 +16,14 @@ namespace BlogManagementSystem.Controllers
             _userManager = userManager;
         }
 
-        [AllowAnonymous]
+        [Authorize]
         public async Task<IActionResult> Index(CancellationToken cancellationtoken)
         {
             var blogs = await _contentService.GetContentAsync(cancellationtoken);
             return View(blogs);
         }
 
-        [AllowAnonymous]
+        [Authorize]
         public async Task<IActionResult> Details(Guid Id, CancellationToken cancellationToken)
         {
             if (Id == null)
