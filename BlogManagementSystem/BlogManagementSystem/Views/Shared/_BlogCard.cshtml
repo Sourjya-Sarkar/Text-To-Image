@@ -11,7 +11,7 @@
         </h2>
 
         <p class="card-text text-muted">
-            @(Model.Body.Length > 150 ? Model.Body.Substring(0, 150) + "..." : Model.Body)
+            @(Model.Body.Length > 150 ? @Html.Raw(Model.Body.Substring(0, 150) + "...") : @Html.Raw(Model.Body))
         </p>
 
         <a href="#" class="btn btn-sharp-dark btn-sm mt-2">Read More &rarr;</a>
