@@ -34,26 +34,26 @@
 		</footer>
 	}
 </article>
-
-<div class="my-4">
-	<a asp-action="Edit" asp-controller="Blog" asp-route-Id="@Model.Id" class="btn btn-sm fw-bold px-3 me-3"
-	   style="background-color: #ffc107; border: 1px solid #212529; border-radius: 0; font-size: 0.75rem; transition: 0.2s;"
-	   onmouseover="this.style.backgroundColor='#ffffff'; this.style.boxShadow='3px 3px 0px #212529';"
-	   onmouseout="this.style.backgroundColor='#ffc107'; this.style.boxShadow='none';">EDIT</a>
 @if (User.IsInRole("Admin"))
 {
-    <a asp-action="Edit" asp-controller="Blog" asp-route-Id="@Model.Id" class="btn btn-success btn-sm rounded-0 fw-bold px-3">EDIT</a>
+	<div class="my-4">
+		<a asp-action="Edit" asp-controller="Blog" asp-route-Id="@Model.Id" class="btn btn-sm fw-bold px-3 me-3"
+		style="background-color: #ffc107; border: 1px solid #212529; border-radius: 0; font-size: 0.75rem; transition: 0.2s;"
+		onmouseover="this.style.backgroundColor='#ffffff'; this.style.boxShadow='3px 3px 0px #212529';"
+		onmouseout="this.style.backgroundColor='#ffc107'; this.style.boxShadow='none';">EDIT</a>
 
-	<form asp-action="DELETE" asp-route-id="@Model.Id" method="post" style="display:inline;">
-		<button type="button" class="btn btn-sm fw-bold px-3"
-				style="background-color: #dc3545; color: #fff; border: 1px solid #212529; border-radius: 0; font-size: 0.75rem; transition: 0.2s;"
-				onmouseover="this.style.backgroundColor='#ffffff'; this.style.color='#dc3545'; this.style.boxShadow='3px 3px 0px #212529';"
-				onmouseout="this.style.backgroundColor='#dc3545'; this.style.color='#fff'; this.style.boxShadow='none';"
-				data-bs-toggle="modal" data-bs-target="#deleteModal">
-			Delete
-		</button>
-	</form>
-</div>
+		<form asp-action="DELETE" asp-route-id="@Model.Id" method="post" style="display:inline;">
+			<button type="button" class="btn btn-sm fw-bold px-3"
+			style="background-color: #dc3545; color: #fff; border: 1px solid #212529; border-radius: 0; font-size: 0.75rem; transition: 0.2s;"
+			onmouseover="this.style.backgroundColor='#ffffff'; this.style.color='#dc3545'; this.style.boxShadow='3px 3px 0px #212529';"
+			onmouseout="this.style.backgroundColor='#dc3545'; this.style.color='#fff'; this.style.boxShadow='none';"
+			data-bs-toggle="modal" data-bs-target="#deleteModal">
+				Delete
+			</button>
+		</form>
+
+	</div>
+}
 @* delete dialog box modal *@
 
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
