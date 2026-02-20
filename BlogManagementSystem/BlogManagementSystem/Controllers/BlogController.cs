@@ -17,30 +17,30 @@ namespace BlogManagementSystem.Controllers
         }
 
         [AllowAnonymous]
-        public async Task<IActionResult> Index(CancellationToken cancellationtoken)
+        public async Task<IActionResult> Index(int page = 1, CancellationToken cancellationtoken = default)
         {
-            var blogs = await _contentService.GetContentAsync(cancellationtoken);
-            return View(blogs);
+            int pageSize = 3;
+            var (items, totalCount) = await _contentService.GetPagedContentAsync(page, pageSize, cancellationtoken);
+
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+            return View(items);
         }
 
         [AllowAnonymous]
         public async Task<IActionResult> Details(Guid Id, CancellationToken cancellationToken)
         {
-            if (Id == null)
-            {
-                return NotFound();
-            }
-
             var content = await _contentService.GetContentDetailsAsync(Id, cancellationToken);
-
 
             if (content == null)
             {
-                return NotFound();
+                TempData["ErrorMessage"] = "The requested article was not found.";
+                return RedirectToAction(nameof(Index));
             }
 
             return View(content);
         }
+
         [HttpGet]
         [Authorize(Roles = "Admin")]
         public IActionResult Create() => View();
@@ -68,6 +68,7 @@ namespace BlogManagementSystem.Controllers
         }
 
         [HttpGet("Blog/Edit/{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit([FromRoute] Guid id, CancellationToken cancellationtoken)
         {
 
@@ -75,7 +76,8 @@ namespace BlogManagementSystem.Controllers
 
             if (content == null)
             {
-                return NotFound($"No blog found with ID: {id}");
+                TempData["ErrorMessage"] = "The requested article was not found.";
+                return RedirectToAction(nameof(Index));
             }
 
 
@@ -84,7 +86,7 @@ namespace BlogManagementSystem.Controllers
 
 
         [HttpPost("Blog/Edit/{id}")]
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(Guid id, Content content, CancellationToken cancellationtoken)
         {
             if (id != content.Id)
@@ -105,7 +107,7 @@ namespace BlogManagementSystem.Controllers
         }
 
         [HttpPost("Blog/Delete/{id}")]
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteConfirm(Guid id, CancellationToken cancellationtoken)
         {
             var content = await _contentService.GetContentDetailsAsync(id, cancellationtoken);
