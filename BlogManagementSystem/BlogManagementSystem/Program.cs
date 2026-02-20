@@ -103,9 +103,13 @@ app.MapControllerRoute(
     name: "Home",
     pattern: "{controller=Blog}/{action=Index}/{id?}");
 
-app.MapControllerRoute(
-    name: "Form",
-    pattern: "{controller=Blog}/{action=Create}/{id?}");
+//app.MapControllerRoute(
+//    name: "Form",
+//    pattern: "{controller=Blog}/{action=Create}/{id?}");
+
+//app.MapControllerRoute(
+//    name: "Details",
+//    pattern: "{controller=Blog}/{action=Details}/{id?}");
 
 #endregion
 

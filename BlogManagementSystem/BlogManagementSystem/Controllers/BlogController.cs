@@ -23,6 +23,24 @@ namespace BlogManagementSystem.Controllers
             return View(blogs);
         }
 
+        [AllowAnonymous]
+        public async Task<IActionResult> Details(Guid Id, CancellationToken cancellationToken)
+        {
+            if (Id == null)
+            {
+                return NotFound();
+            }
+
+            var content = await _contentService.GetContentDetailsAsync(Id, cancellationToken);
+
+
+            if (content == null)
+            {
+                return NotFound();
+            }
+
+            return View(content);
+        }
         [HttpGet]
         [Authorize(Roles = "Admin")]
         public IActionResult Create() => View();
@@ -47,6 +65,59 @@ namespace BlogManagementSystem.Controllers
             }
 
             return View(content);
+        }
+
+        [HttpGet("Blog/Edit/{id}")]
+        public async Task<IActionResult> Edit([FromRoute] Guid id, CancellationToken cancellationtoken)
+        {
+
+            var content = await _contentService.GetContentDetailsAsync(id, cancellationtoken);
+
+            if (content == null)
+            {
+                return NotFound($"No blog found with ID: {id}");
+            }
+
+
+            return View(content);
+        }
+
+
+        [HttpPost("Blog/Edit/{id}")]
+
+        public async Task<IActionResult> Edit(Guid id, Content content, CancellationToken cancellationtoken)
+        {
+            if (id != content.Id)
+            {
+                return BadRequest("ID mismatch");
+            }
+
+            ModelState.Remove("Author");
+            ModelState.Remove("AuthorId");
+
+            if (ModelState.IsValid)
+            {
+                await _contentService.UpdateContentAsync(content, cancellationtoken);
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(content);
+        }
+
+        [HttpPost("Blog/Delete/{id}")]
+
+        public async Task<IActionResult> DeleteConfirm(Guid id, CancellationToken cancellationtoken)
+        {
+            var content = await _contentService.GetContentDetailsAsync(id, cancellationtoken);
+
+            var currentUserId = _userManager.GetUserId(User);
+            if (content.AuthorId.ToString() != currentUserId && !User.IsInRole("Admin"))
+            {
+                return Forbid();
+            }
+
+            await _contentService.DeleteContentAsync(id, cancellationtoken);
+            return RedirectToAction(nameof(Index));
         }
     }
 }
