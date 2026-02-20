@@ -17,7 +17,10 @@ namespace Blog_Management_System.Repository
         {
             return await _context.content.Include(c => c.Author).ToListAsync(cancellationToken);
         }
-
+        public IQueryable<Content> GetAllQuery()
+        {
+            return _context.content.Include(c => c.Author);
+        }
         public async Task<Content> GetContentById(Guid Id, CancellationToken cancellationToken)
         {
             return await _context.content.Include(c => c.Author).FirstOrDefaultAsync(e => e.Id == Id, cancellationToken);

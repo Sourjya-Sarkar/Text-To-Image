@@ -1,7 +1,12 @@
 ﻿@model BlogManagementSystem.Models.Content
 
 @{
-	ViewData["Title"] = Model.Header;
+    ViewData["Title"] = Model.Header;
+
+}
+
+@section MetaTags {
+    <meta content="@Model.Header" />
 }
 
 <div class="my-3">
@@ -13,10 +18,10 @@
 </div>
 
 <article class="mt-5">
-	<header class="mb-4">
-		<h1 class="fw-bolder mb-1">@Model.Header</h1>
-		<div class="text-muted fst-italic mb-2">Posted by @Model.Author?.FullName</div>
-	</header>
+    <header class="mb-4">
+        <h1 class="fw-bolder mb-1">@Model.Name</h1>
+        <div class="text-muted fst-italic mb-2">Posted by @Model.Author?.FullName</div>
+    </header>
 
 	<section class="mb-5">
 		@Html.Raw(Model.Body)
@@ -35,6 +40,9 @@
 	   style="background-color: #ffc107; border: 1px solid #212529; border-radius: 0; font-size: 0.75rem; transition: 0.2s;"
 	   onmouseover="this.style.backgroundColor='#ffffff'; this.style.boxShadow='3px 3px 0px #212529';"
 	   onmouseout="this.style.backgroundColor='#ffc107'; this.style.boxShadow='none';">EDIT</a>
+@if (User.IsInRole("Admin"))
+{
+    <a asp-action="Edit" asp-controller="Blog" asp-route-Id="@Model.Id" class="btn btn-success btn-sm rounded-0 fw-bold px-3">EDIT</a>
 
 	<form asp-action="DELETE" asp-route-id="@Model.Id" method="post" style="display:inline;">
 		<button type="button" class="btn btn-sm fw-bold px-3"

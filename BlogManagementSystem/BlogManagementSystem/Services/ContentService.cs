@@ -1,7 +1,8 @@
-﻿using BlogManagementSystem.Models;
-using Ganss.Xss;
+﻿using Blog_Management_System.Repository.Interfaces;
 using Blog_Management_System.Services.Interfaces;
-using Blog_Management_System.Repository.Interfaces;
+using BlogManagementSystem.Models;
+using Ganss.Xss;
+using Microsoft.EntityFrameworkCore;
 
 namespace Blog_Management_System.Services
 {
@@ -22,6 +23,19 @@ namespace Blog_Management_System.Services
         public async Task<Content> GetContentDetailsAsync(Guid Id, CancellationToken cancellationToken)
         {
             return await _contentRepository.GetContentById(Id, cancellationToken);
+        }
+        public async Task<(List<Content> Items, int TotalCount)> GetPagedContentAsync(int pageNumber, int pageSize, CancellationToken cancellationtoken)
+        {
+            var query = _contentRepository.GetAllQuery();
+
+            int totalCount = await query.CountAsync();
+            var items = await query
+                .OrderByDescending(c => c.Id)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync(cancellationtoken);
+
+            return (items, totalCount);
         }
         public async Task CreateContentAsync(Content content, Guid currentUserId, CancellationToken cancellationToken)
         {
