@@ -8,6 +8,7 @@ using BlogManagementSystem.Services;
 using BlogManagementSystem.Services.Interfaces;
 using Ganss.Xss;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,14 +17,23 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<BlogManagementDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddTransient<IEmailSender, EmailSender>();
+
 builder.Services.AddIdentity<User, Role>(options =>
 {
-    options.SignIn.RequireConfirmedAccount = false;
-    options.Password.RequireDigit = false;
+    options.SignIn.RequireConfirmedAccount = true;
 })
 .AddEntityFrameworkStores<BlogManagementDbContext>()
 .AddRoles<Role>()
 .AddDefaultTokenProviders();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Auth/Login";
+    options.LogoutPath = "/Auth/Logout";
+});
 
 #endregion
 

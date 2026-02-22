@@ -59,8 +59,8 @@ namespace BlogManagementSystem.Controllers
             var userId = _userManager.GetUserId(User);
             if (Guid.TryParse(userId, out Guid currentUserId))
             {
-
                 await _contentService.CreateContentAsync(content, currentUserId, cancellationtoken);
+                TempData["success"] = "Blog post published successfully!";
                 return RedirectToAction(nameof(Index));
             }
 

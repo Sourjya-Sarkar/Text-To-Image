@@ -1,7 +1,11 @@
 ﻿using BlogManagementSystem.DTO;
+using BlogManagementSystem.Models;
 using BlogManagementSystem.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 
 namespace BlogManagementSystem.Controllers
 {
@@ -9,17 +13,19 @@ namespace BlogManagementSystem.Controllers
     public class AdminController : Controller
     {
         private readonly IAdminService _adminService;
+        private readonly RoleManager<Role> _roleManager;
 
-        public AdminController(IAdminService adminService)
+        public AdminController(IAdminService adminService, RoleManager<Role> roleManager)
         {
             _adminService = adminService;
+            _roleManager = roleManager;
         }
         public IActionResult Index() => View();
 
         public async Task<IActionResult> ManageUsers(int page = 1)
         {
             if (page < 1) page = 1;
-            int pageSize = 3;
+            int pageSize = 10;
 
             var (users, totalCount) = await _adminService.GetPagedUsersAsync(page, pageSize);
 
@@ -29,18 +35,46 @@ namespace BlogManagementSystem.Controllers
             return View(users);
         }
 
-        #region DELETE USER
-        [HttpPost]
-        public async Task<IActionResult> DeleteUser(string id)
+        #region CREATE USER
+        [HttpGet]
+        public async Task<IActionResult> CreateUser()
         {
-            var result = await _adminService.DeleteUserAsync(id, User.Identity.Name);
+            var roles = await _roleManager.Roles.ToListAsync();
+            ViewBag.Roles = new SelectList(roles, "Id", "Name");
 
-            if (!result.Succeeded)
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateUser(RegisterRequestDto model)
+        {
+            if (!ModelState.IsValid) return View(model);
+
+            var result = await _adminService.CreateUserAsync(model);
+
+            if (result.Succeeded)
             {
-                TempData["Error"] = result.Errors.FirstOrDefault()?.Description;
+                TempData["success"] = "User created successfully!";
+                return RedirectToAction(nameof(ManageUsers));
             }
 
-            return RedirectToAction(nameof(ManageUsers));
+            foreach (var error in result.Errors)
+            {
+                if (error.Code == "DuplicatePhoneNumber")
+                {
+                    ModelState.AddModelError("PhoneNumber", error.Description);
+                }
+                else if (error.Code == "DuplicateEmail")
+                {
+                    ModelState.AddModelError("Email", error.Description);
+                }
+                else
+                {
+                    ModelState.AddModelError(string.Empty, error.Description);
+                }
+            }
+
+            return View(model);
         }
         #endregion
 
@@ -72,6 +106,7 @@ namespace BlogManagementSystem.Controllers
 
             if (result.Succeeded)
             {
+                TempData["success"] = "User edited successfully!";
                 return RedirectToAction(nameof(ManageUsers));
             }
 
@@ -84,28 +119,21 @@ namespace BlogManagementSystem.Controllers
         }
         #endregion
 
-        #region CREATE USER
-        [HttpGet]
-        public IActionResult CreateUser() => View();
-
+        #region DELETE USER
         [HttpPost]
-        public async Task<IActionResult> CreateUser(RegisterRequestDto model)
+        public async Task<IActionResult> DeleteUser(string id)
         {
-            if (!ModelState.IsValid) return View(model);
+            var result = await _adminService.DeleteUserAsync(id, User.Identity.Name);
 
-            var result = await _adminService.CreateUserAsync(model);
-
-            if (result.Succeeded)
+            if (!result.Succeeded)
             {
+                TempData["Error"] = result.Errors.FirstOrDefault()?.Description;
+            }
+            else
+            {
+                TempData["success"] = "User deleted successfully!";
+            }
                 return RedirectToAction(nameof(ManageUsers));
-            }
-
-            foreach (var error in result.Errors)
-            {
-                ModelState.AddModelError("", error.Description);
-            }
-
-            return View(model);
         }
         #endregion
 

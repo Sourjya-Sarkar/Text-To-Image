@@ -1,0 +1,12 @@
+﻿@model string
+<div class="container mt-5 text-center">
+    <div class="card shadow-sm p-5 border-dark rounded-0">
+        <h2 class="text-uppercase fw-bold">Check Your Email</h2>
+        <p class="lead">We've sent a confirmation link to <strong>@Model</strong>.</p>
+        <p>Please click the link in the email to activate your account and start blogging.</p>
+        <a asp-action="Login" class="btn rounded-0 fw-bold text-uppercase"
+           style="background-color: #198754; color: #ffffff; border: 1px solid #212529; padding: 10px 30px; font-size: 0.85rem; letter-spacing: 1px; transition: 0.3s; width: 200px; display: block; margin: 0 auto;"
+           onmouseover="this.style.backgroundColor='#A8E6A3'; this.style.color='#000000'; this.style.boxShadow='4px 4px 0px #212529'; this.style.transform='translate(-2px, -2px)';"
+           onmouseout="this.style.backgroundColor='#198754'; this.style.color='#ffffff'; this.style.boxShadow='none'; this.style.transform='none';">Back to Login</a>
+    </div>
+</div>

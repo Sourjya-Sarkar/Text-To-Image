@@ -66,6 +66,11 @@ namespace BlogManagementSystem.Data
                 RoleId = ProjectConstants.AdminRoleId,
                 UserId = ProjectConstants.AdminUserId
             });
+            builder.Entity<IdentityUserRole<Guid>>().HasData(new IdentityUserRole<Guid>
+            {
+                RoleId = ProjectConstants.AdminRoleId,
+                UserId = ProjectConstants.SecondAdminUserId
+            });
         }
     }
 }

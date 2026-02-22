@@ -5,7 +5,7 @@
 <div class="row">
     <div class="col-md-6">
         <form asp-action="CreateUser" method="post">
-            <div asp-validation-summary="All" class="text-danger"></div>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="mb-3">
                 <label asp-for="FullName" class="form-label"></label>
@@ -15,11 +15,22 @@
             <div class="mb-3">
                 <label asp-for="Email" class="form-label"></label>
                 <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
             </div>
 
             <div class="mb-3">
                 <label asp-for="PhoneNumber" class="form-label"></label>
                 <input asp-for="PhoneNumber" class="form-control" />
+                <span asp-validation-for="PhoneNumber" class="text-danger small fw-bold"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label">Assign Role</label>
+                <select asp-for="SelectedRoleId" class="form-select"
+                        asp-items="@(ViewBag.Roles as SelectList)">
+                    <option value="">-- Select Role --</option>
+                </select>
+                <span asp-validation-for="SelectedRoleId" class="text-danger"></span>
             </div>
 
             <div class="mb-3">
@@ -27,8 +38,14 @@
                 <input asp-for="Password" type="password" class="form-control" />
             </div>
 
-            <button type="submit" class="btn btn-success">Create User</button>
-            <a asp-action="ManageUsers" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn rounded-0 fw-bold text-uppercase"
+                    style="background-color: #198754; color: #ffffff; border: 1px solid #212529; padding: 10px 30px; font-size: 0.85rem; letter-spacing: 1px; transition: 0.3s; width: 160px; margin: 0 auto;"
+                    onmouseover="this.style.backgroundColor='#A8E6A3'; this.style.color='#000000'; this.style.boxShadow='4px 4px 0px #212529'; this.style.transform='translate(-2px, -2px)';"
+                    onmouseout="this.style.backgroundColor='#198754'; this.style.color='#ffffff'; this.style.boxShadow='none'; this.style.transform='none';">
+                Create User
+            </button>
+            <a asp-action="ManageUsers" class="btn rounded-0 fw-bold text-uppercase"
+               style="background-color: #7d7f7c; color: #ffffff; border: 1px solid #212529; padding: 10px 30px; font-size: 0.85rem; letter-spacing: 1px; transition: 0.3s; width: 160px; margin: 0 auto;">Cancel</a>
         </form>
     </div>
 </div>

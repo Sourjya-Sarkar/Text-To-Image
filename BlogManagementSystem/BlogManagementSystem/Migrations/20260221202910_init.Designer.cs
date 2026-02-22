@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BlogManagementSystem.Migrations
 {
     [DbContext(typeof(BlogManagementDbContext))]
-    [Migration("20260220043127_addedAdmin")]
-    partial class addedAdmin
+    [Migration("20260221202910_init")]
+    partial class init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -185,39 +185,39 @@ namespace BlogManagementSystem.Migrations
                         {
                             Id = new Guid("c18365ae-e740-41fe-9c79-014c646815eb"),
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "9ef9acd7-4892-4796-92b3-bcead667971a",
-                            Email = "admin@blog.com",
+                            ConcurrencyStamp = "e5816059-1388-40d8-890d-a3f66de9c1da",
+                            Email = "admin@mail.com",
                             EmailConfirmed = true,
                             FullName = "Admin User",
-                            JoinedDate = new DateTime(2026, 2, 20, 4, 31, 26, 992, DateTimeKind.Utc).AddTicks(5847),
+                            JoinedDate = new DateTime(2026, 2, 21, 20, 29, 8, 911, DateTimeKind.Utc).AddTicks(9009),
                             LockoutEnabled = false,
-                            NormalizedEmail = "ADMIN@BLOG.COM",
-                            NormalizedUserName = "ADMIN@BLOG.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEELbWF3X9q8s6El9va3lGw1mMF+vzzrRiY4Upe6gc4eAz7c2jG4XJ277EnRebEGcHw==",
+                            NormalizedEmail = "ADMIN@MAIL.COM",
+                            NormalizedUserName = "ADMIN",
+                            PasswordHash = "AQAAAAIAAYagAAAAEFt1lQ8h/4DvUW2o2JaOUvYcdyQVDgPBZoCB+uw1pI3J3JrjhjseCkfXgEjs1CuYwA==",
                             PhoneNumberConfirmed = false,
                             RoleId = new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"),
-                            SecurityStamp = "f8ac91d6-3100-4da2-b88f-52719c37491e",
+                            SecurityStamp = "f05c0c32-3cf1-4cd1-8e10-b42fff02159c",
                             TwoFactorEnabled = false,
-                            UserName = "admin@blog.com"
+                            UserName = "admin"
                         },
                         new
                         {
                             Id = new Guid("be46be6a-511b-46bc-ad06-0efd6ee72647"),
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "10269568-8725-4ab7-a099-a56ff9297750",
-                            Email = "admin2@blog.com",
+                            ConcurrencyStamp = "dcd86063-dcf6-4cc7-af9e-0cdc9782beb6",
+                            Email = "admin2@mail.com",
                             EmailConfirmed = true,
                             FullName = "Secondary Admin User",
-                            JoinedDate = new DateTime(2026, 2, 20, 4, 31, 26, 992, DateTimeKind.Utc).AddTicks(5855),
+                            JoinedDate = new DateTime(2026, 2, 21, 20, 29, 8, 911, DateTimeKind.Utc).AddTicks(9021),
                             LockoutEnabled = false,
-                            NormalizedEmail = "ADMIN2@BLOG.COM",
-                            NormalizedUserName = "ADMIN2@BLOG.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEHYB2R8RohRvFMevFPUwMVZBqqnUymsogZaTHXFqg3eyJ+6e2WAH4jGo2K7cbmHNHw==",
+                            NormalizedEmail = "ADMIN2@MAIL.COM",
+                            NormalizedUserName = "ADMIN2",
+                            PasswordHash = "AQAAAAIAAYagAAAAEM+wwQ1PkLddOKWTUpQKQoW02Kmc4ermUfi7JORM8OaDpxuRpDzcqZLuJ8O1FjErRw==",
                             PhoneNumberConfirmed = false,
                             RoleId = new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"),
-                            SecurityStamp = "3d5dd695-8a7c-4e37-943b-7c20791bb3ed",
+                            SecurityStamp = "43c9c407-1bfe-44e9-875b-3a0395110ee5",
                             TwoFactorEnabled = false,
-                            UserName = "admin2@blog.com"
+                            UserName = "admin2"
                         });
                 });
 
