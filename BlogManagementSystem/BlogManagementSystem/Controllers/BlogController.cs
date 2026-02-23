@@ -19,7 +19,7 @@ namespace BlogManagementSystem.Controllers
         [Authorize]
         public async Task<IActionResult> Index(int page = 1, CancellationToken cancellationtoken = default)
         {
-            int pageSize = 3;
+            int pageSize = 5;
             var (items, totalCount) = await _contentService.GetPagedContentAsync(page, pageSize, cancellationtoken);
 
             ViewBag.CurrentPage = page;

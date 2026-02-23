@@ -11,7 +11,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
 </head>
 <body class="d-flex flex-column min-vh-100">
-    <header>
         <nav class="navbar navbar-expand-sm navbar-dark bg-dark mb-3 shadow-sm px-4 py-2">
             <div class="container-fluid">
                 <a class="navbar-brand fw-bold text-uppercase" style="letter-spacing: 1.5px; font-size: 1.2rem;" asp-area="" asp-controller="Blog" asp-action="Index">
@@ -22,7 +21,7 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-end">
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-end ">
                     <ul class="navbar-nav align-items-center">
                         @if (User.Identity != null && User.Identity.IsAuthenticated)
                         {
@@ -58,7 +57,6 @@
                 </div>
             </div>
         </nav>
-    </header>
 
     <div class="container flex-grow-1">
         <main role="main" class="pb-3">

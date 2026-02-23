@@ -46,8 +46,8 @@
                 </button>
             </div>
         }
-
-        @Html.Raw(Model.Body)
+    <div class="ck-content"> @Html.Raw(Model.Body)</div>
+       
     @if (!string.IsNullOrEmpty(Model.Footer))
     {
         <footer class="mt-5 pb-5">
