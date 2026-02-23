@@ -53,24 +53,23 @@
 </div>
 
 @section Scripts {
-    <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
+    <script src="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js"></script>
 
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            ClassicEditor
-                .create(document.querySelector('#BodyEditor'))
-                .then(editor => {
-                    console.log('CKEditor 5 initialized successfully.');
-                    editor.editing.view.change(writer => {
-                        writer.setStyle('min-height', '300px', editor.editing.view.document.getRoot());
-                    });
-                })
-                .catch(error => {
-                    console.error('Error during initialization:', error);
-                });
+
+            CKEDITOR.replace('BodyEditor', {
+                fullPage: true,         
+                allowedContent: true,    
+                height: 500,
+                    entities: false,
+        basicEntities: false,
+            
+                extraPlugins: 'justify,colorbutton,font',
+
+                startupMode: 'source'
+            });
         });
     </script>
 
-
 }
-
