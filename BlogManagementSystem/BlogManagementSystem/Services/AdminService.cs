@@ -98,12 +98,6 @@ namespace BlogManagementSystem.Services
         {
             var user = await _userManager.FindByIdAsync(id);
             if (user == null) return IdentityResult.Failed(new IdentityError { Description = "User not found" });
-
-            if (currentAdminName == user.UserName)
-            {
-                return IdentityResult.Failed(new IdentityError { Description = "You cannot delete yourself!" });
-            }
-
             return await _userManager.DeleteAsync(user);
         }
 
