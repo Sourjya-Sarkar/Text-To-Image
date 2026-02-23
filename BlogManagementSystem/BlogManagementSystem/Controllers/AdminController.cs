@@ -13,12 +13,14 @@ namespace BlogManagementSystem.Controllers
     public class AdminController : Controller
     {
         private readonly IAdminService _adminService;
+        private readonly UserManager<User> _userManager;
         private readonly RoleManager<Role> _roleManager;
 
-        public AdminController(IAdminService adminService, RoleManager<Role> roleManager)
+        public AdminController(IAdminService adminService, RoleManager<Role> roleManager, UserManager<User> userManager)
         {
             _adminService = adminService;
             _roleManager = roleManager;
+            _userManager = userManager;
         }
         public IActionResult Index() => View();
 
@@ -27,7 +29,8 @@ namespace BlogManagementSystem.Controllers
             if (page < 1) page = 1;
             int pageSize = 10;
 
-            var (users, totalCount) = await _adminService.GetPagedUsersAsync(page, pageSize);
+            var currentUserId = _userManager.GetUserId(User);
+            var (users, totalCount) = await _adminService.GetPagedUsersAsync(page, 10, currentUserId);
 
             ViewBag.CurrentPage = page;
             ViewBag.TotalPages = (int)Math.Ceiling((double)totalCount / pageSize);

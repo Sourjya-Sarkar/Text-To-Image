@@ -101,9 +101,9 @@ namespace BlogManagementSystem.Services
             return await _userManager.DeleteAsync(user);
         }
 
-        public async Task<(IEnumerable<User> Users, int TotalCount)> GetPagedUsersAsync(int page, int pageSize)
+        public async Task<(IEnumerable<User> Users, int TotalCount)> GetPagedUsersAsync(int page, int pageSize, string currentUserId)
         {
-            var query = _userManager.Users; 
+            var query = _userManager.Users.Where(u => u.Id.ToString() != currentUserId);
 
             int totalCount = await query.CountAsync();
 
