@@ -38,14 +38,12 @@
                 <input asp-for="Password" type="password" class="form-control" />
             </div>
 
-            <button type="submit" class="btn rounded-0 fw-bold text-uppercase"
-                    style="background-color: #198754; color: #ffffff; border: 1px solid #212529; padding: 10px 30px; font-size: 0.85rem; letter-spacing: 1px; transition: 0.3s; width: 160px; margin: 0 auto;"
-                    onmouseover="this.style.backgroundColor='#A8E6A3'; this.style.color='#000000'; this.style.boxShadow='4px 4px 0px #212529'; this.style.transform='translate(-2px, -2px)';"
-                    onmouseout="this.style.backgroundColor='#198754'; this.style.color='#ffffff'; this.style.boxShadow='none'; this.style.transform='none';">
+            <button type="submit" class="btn-green"
+                    style="width: 160px;">
                 Create User
             </button>
-            <a asp-action="ManageUsers" class="btn rounded-0 fw-bold text-uppercase"
-               style="background-color: #7d7f7c; color: #ffffff; border: 1px solid #212529; padding: 10px 30px; font-size: 0.85rem; letter-spacing: 1px; transition: 0.3s; width: 160px; margin: 0 auto;">Cancel</a>
+            <a asp-action="ManageUsers" class="btn-grey-static"
+               style="width:120px;">Cancel</a>
         </form>
     </div>
 </div>

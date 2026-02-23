@@ -145,3 +145,56 @@ h1.display-4 {
     .nav-hover-effect:hover {
         color: #ffc107 !important; 
     }
+
+.btn-green {
+    background-color: #198754;
+    color: #ffffff;
+    border: 1px solid #212529;
+    padding: 10px 30px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    margin: 0 auto;
+    border-radius: 0;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none; 
+    cursor: pointer;
+    text-align: center;
+}
+
+    .btn-green:hover {
+        background-color: #A8E6A3;
+        color: #000000;
+        box-shadow: 4px 4px 0px #212529;
+        transform: translate(-2px, -2px);
+    }
+
+    .btn-green:active {
+        transform: translate(0, 0);
+        box-shadow: 2px 2px 0px #212529;
+    }
+
+.btn-grey-static {
+    background-color: #7f7d7c;
+    color: #ffffff;
+    border: 1px solid #212529;
+    padding: 10px 30px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    display: inline-block; 
+    border-radius: 0;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    box-sizing: border-box; 
+}
+
+    .btn-grey-static:hover {
+        background-color: #7f7d7c;
+        color: #ffffff;
+        transform: none;
+        box-shadow: none;
+        cursor: default;
+    }
