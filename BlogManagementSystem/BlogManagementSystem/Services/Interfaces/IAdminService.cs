@@ -11,5 +11,6 @@ namespace BlogManagementSystem.Services.Interfaces
         Task<IdentityResult> CreateUserAsync(RegisterRequestDto model);
         Task<IdentityResult> UpdateUserAsync(EditUserDto model);
         Task<IdentityResult> DeleteUserAsync(string id, string currentAdminName);
+        Task<(IEnumerable<User> Users, int TotalCount)> GetPagedUsersAsync(int page, int pageSize);
     }
 }
