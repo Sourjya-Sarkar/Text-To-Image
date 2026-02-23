@@ -1,19 +1,26 @@
-﻿@model BlogManagementSystem.Models.Content
+﻿@using BlogManagementSystem.Helpers
+@model BlogManagementSystem.Models.Content
 
-<div class="card border-2 border-2 rounded-0 shadow-sm blog-card-hover mb-4">
+<div class="card border-2 rounded-0 shadow-sm blog-card-hover mb-4">
     <div class="card-body">
         <div class="d-flex justify-content-between align-items-center mb-2">
             <span class="text-uppercase small fw-bold text-primary">Article</span>
         </div>
 
         <h2 class="card-title h4 fw-bold">
-            <a href="#" class="text-decoration-none text-dark">@Model.Name</a>
+
+            <a asp-action="Details" asp-controller="Blog" asp-route-id="@Model.Id" class="text-decoration-none text-dark">
+                @Model.Name
+            </a>
         </h2>
 
         <p class="card-text text-muted">
-            @(Model.Body.Length > 150 ? @Html.Raw(Model.Body.Substring(0, 150) + "...") : @Html.Raw(Model.Body))
+
+            @Model.Body.ToSummary(150)
         </p>
 
-        <a asp-action="Details" asp-controller="Blog" asp-route-id="@Model.Id" class="btn btn-sharp-dark btn-sm mt-2">Read More &rarr;</a>
+        <a asp-action="Details" asp-controller="Blog" asp-route-id="@Model.Id" class="btn btn-sharp-dark btn-sm mt-2">
+            Read More &rarr;
+        </a>
     </div>
 </div>

@@ -40,6 +40,26 @@ namespace Blog_Management_System.Services
         }
         public async Task CreateContentAsync(Content content, Guid currentUserId, CancellationToken cancellationToken)
         {
+            _htmlSanitizer.AllowedTags.Add("html");
+            _htmlSanitizer.AllowedTags.Add("head");
+            _htmlSanitizer.AllowedTags.Add("body");
+            _htmlSanitizer.AllowedTags.Add("style");
+            _htmlSanitizer.AllowedTags.Add("link");
+            _htmlSanitizer.AllowedTags.Add("meta");
+            _htmlSanitizer.AllowedTags.Add("svg");
+            _htmlSanitizer.AllowedTags.Add("use");
+
+            _htmlSanitizer.AllowedAttributes.Add("class");
+            _htmlSanitizer.AllowedAttributes.Add("id");
+            _htmlSanitizer.AllowedAttributes.Add("rel");
+            _htmlSanitizer.AllowedAttributes.Add("href");
+            _htmlSanitizer.AllowedAttributes.Add("src");
+            _htmlSanitizer.AllowedAttributes.Add("defer");
+            _htmlSanitizer.AllowedAttributes.Add("async");
+            _htmlSanitizer.AllowedAttributes.Add("property");
+            _htmlSanitizer.AllowedAttributes.Add("content");
+            _htmlSanitizer.AllowedAttributes.Add("charset");
+
             content.Header = _htmlSanitizer.Sanitize(content.Header);
             content.Body = _htmlSanitizer.Sanitize(content.Body);
 
@@ -59,6 +79,26 @@ namespace Blog_Management_System.Services
         }
         public async Task UpdateContentAsync(Content content, CancellationToken cancellationToken)
         {
+            _htmlSanitizer.AllowedTags.Add("html");
+            _htmlSanitizer.AllowedTags.Add("head");
+            _htmlSanitizer.AllowedTags.Add("body");
+            _htmlSanitizer.AllowedTags.Add("style");
+            _htmlSanitizer.AllowedTags.Add("link");
+            _htmlSanitizer.AllowedTags.Add("meta");
+            _htmlSanitizer.AllowedTags.Add("svg");
+            _htmlSanitizer.AllowedTags.Add("use");
+
+            _htmlSanitizer.AllowedAttributes.Add("class");
+            _htmlSanitizer.AllowedAttributes.Add("id");
+            _htmlSanitizer.AllowedAttributes.Add("rel");
+            _htmlSanitizer.AllowedAttributes.Add("href");
+            _htmlSanitizer.AllowedAttributes.Add("src");
+            _htmlSanitizer.AllowedAttributes.Add("defer");
+            _htmlSanitizer.AllowedAttributes.Add("async");
+            _htmlSanitizer.AllowedAttributes.Add("property");
+            _htmlSanitizer.AllowedAttributes.Add("content");
+            _htmlSanitizer.AllowedAttributes.Add("charset");
+
             content.Header = _htmlSanitizer.Sanitize(content.Header);
             content.Body = _htmlSanitizer.Sanitize(content.Body);
 
