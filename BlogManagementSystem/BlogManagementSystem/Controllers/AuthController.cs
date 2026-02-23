@@ -1,7 +1,6 @@
 ﻿using BlogManagementSystem.DTO;
 using BlogManagementSystem.Models;
 using BlogManagementSystem.Services.Interfaces;
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -12,11 +11,12 @@ namespace BlogManagementSystem.Controllers
     {
         private readonly IRegisterService _registerService;
         private readonly SignInManager<User> _signInManager;
-
-        public AuthController(IRegisterService registerService, SignInManager<User> signInManager)
+        private readonly UserManager<User> _userManager;
+        public AuthController(IRegisterService registerService, SignInManager<User> signInManager, UserManager<User> userManager)
         {
             _registerService = registerService;
             _signInManager = signInManager;
+            _userManager = userManager;
         }
 
         [HttpGet]
@@ -44,24 +44,34 @@ namespace BlogManagementSystem.Controllers
         [HttpPost]
         public async Task<IActionResult> Register(RegisterRequestDto model)
         {
-            try
+            if (!ModelState.IsValid) return View(model);
+
+            var result = await _registerService.RegisterUserAsync(model);
+
+            if (result.Succeeded)
             {
-                if (!ModelState.IsValid)
-                {
-                    return View(model);
-                }
-
-                var result = await _registerService.RegisterUserAsync(model);
-                if (result.Succeeded)
-                {
-                    return RedirectToAction("Dashboard", "Auth");
-                }
-
-
+                TempData["success"] = "Please check your email.";
+                return View("RegisterConfirmation", model.Email);
             }
-            catch (HttpRequestException ex)
+
+            foreach (var error in result.Errors)
             {
-                ModelState.AddModelError(string.Empty, ex.Message);
+                if (error.Code == "DuplicatePhoneNumber")
+                {
+                    ModelState.AddModelError("PhoneNumber", error.Description);
+                }
+                else if (error.Code == "DuplicateEmail")
+                {
+                    ModelState.AddModelError("Email", error.Description);
+                }
+                else if (error.Code.Contains("Password"))
+                {
+                    ModelState.AddModelError("Password", error.Description);
+                }
+                else
+                {
+                    ModelState.AddModelError(string.Empty, error.Description);
+                }
             }
 
             return View(model);
@@ -70,26 +80,32 @@ namespace BlogManagementSystem.Controllers
         [HttpPost]
         public async Task<IActionResult> Login(LoginRequestDto model)
         {
-            try
-            {
-                if (!ModelState.IsValid)
-                {
-                    return View(model);
-                }
+            if (!ModelState.IsValid) return View(model);
 
+            var user = await _userManager.FindByEmailAsync(model.Email);
+
+            if (user != null)
+            {
                 var result = await _signInManager.PasswordSignInAsync(
-                    model.Email,
+                    user.UserName,
                     model.Password,
                     isPersistent: false,
                     lockoutOnFailure: false);
 
                 if (result.Succeeded)
                 {
+                    TempData["success"] = "Logged in Successfully!";
                     return RedirectToAction("Dashboard", "Auth");
                 }
-            }
-            catch { ModelState.AddModelError(string.Empty, "Invalid login attempt."); }
 
+                if (result.IsNotAllowed)
+                {
+                    ModelState.AddModelError(string.Empty, "You must confirm your email before logging in.");
+                    return View(model);
+                }
+            }
+
+            ModelState.AddModelError(string.Empty, "Invalid login attempt.");
             return View(model);
         }
 
@@ -97,11 +113,13 @@ namespace BlogManagementSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
-            await HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
+            await _signInManager.SignOutAsync();
+            TempData["success"] = "You have been logged out successfully.";
             return RedirectToAction("Login", "Auth");
         }
 
         [HttpGet]
+        [Authorize]
         public IActionResult Dashboard()
         {
             if (!User.Identity.IsAuthenticated)
@@ -109,6 +127,26 @@ namespace BlogManagementSystem.Controllers
                 return RedirectToAction("Login", "Auth");
             }
             return View();
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> ConfirmEmail(string userId, string token)
+        {
+            if (userId == null || token == null) return RedirectToAction("Login", "Auth");
+
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null) return NotFound("Unable to load user");
+
+            var result = await _userManager.ConfirmEmailAsync(user, token);
+            if (result.Succeeded)
+            {
+                await _signInManager.SignInAsync(user, isPersistent: false);
+                TempData["success"] = "Email confirmed! Welcome to your dashboard.";
+                return RedirectToAction("Dashboard", "Auth");
+            }
+            TempData["error"] = "Email confirmation failed. The link may have expired.";
+            return RedirectToAction("Login", "Auth");
         }
 
     }

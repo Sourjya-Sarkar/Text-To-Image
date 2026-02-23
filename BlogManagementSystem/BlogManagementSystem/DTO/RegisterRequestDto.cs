@@ -19,5 +19,7 @@ namespace BlogManagementSystem.DTO
         [Required]
         [MinLength(6)]
         public string Password { get; set; } = string.Empty;
+
+        public Guid SelectedRoleId { get; set; }
     }
 }

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace BlogManagementSystem.Migrations
 {
     /// <inheritdoc />
-    public partial class phoneNumberConstraint : Migration
+    public partial class addRoleSelect : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -17,7 +17,7 @@ namespace BlogManagementSystem.Migrations
                 keyColumn: "Id",
                 keyValue: new Guid("be46be6a-511b-46bc-ad06-0efd6ee72647"),
                 columns: new[] { "ConcurrencyStamp", "JoinedDate", "PasswordHash", "SecurityStamp" },
-                values: new object[] { "f525d16e-c902-4bc5-a464-4c165051feea", new DateTime(2026, 2, 20, 5, 35, 27, 561, DateTimeKind.Utc).AddTicks(3315), "AQAAAAIAAYagAAAAEB+9LTNsrM1kiqkBpf7kFsdDdHxvTna5daDKuWGZe2O4Q2MIfy+fEV6jnbUbTZGDDg==", "5a871184-f0e0-4710-9a77-45d06ba46296" });
+                values: new object[] { "b98b9115-37d6-4351-9e51-525c3170fe9f", new DateTime(2026, 2, 22, 19, 3, 2, 438, DateTimeKind.Utc).AddTicks(9290), "AQAAAAIAAYagAAAAEGH3e/9ayTZxu276a1skKMc5iWzQF64fgCAXaMx1VvQnUAqPiisUGsjzZbMTE+x60A==", "e4afdbd3-4509-47a3-a2b8-9e81d81249a5" });
 
             migrationBuilder.UpdateData(
                 schema: "identity",
@@ -25,7 +25,7 @@ namespace BlogManagementSystem.Migrations
                 keyColumn: "Id",
                 keyValue: new Guid("c18365ae-e740-41fe-9c79-014c646815eb"),
                 columns: new[] { "ConcurrencyStamp", "JoinedDate", "PasswordHash", "SecurityStamp" },
-                values: new object[] { "d5733752-65a7-4c67-884b-181b915cd8df", new DateTime(2026, 2, 20, 5, 35, 27, 561, DateTimeKind.Utc).AddTicks(3307), "AQAAAAIAAYagAAAAEE/7To7DiNPFKkPVhYdUEufkoNHJQY3nzR0UPrz5yjcHOiyvJtD8+oou0ioZIuGQmQ==", "940b037f-3ac3-4e25-b382-1cb64b36d7e8" });
+                values: new object[] { "3752d9c1-bd10-43c7-80a3-0a96fd005109", new DateTime(2026, 2, 22, 19, 3, 2, 438, DateTimeKind.Utc).AddTicks(9260), "AQAAAAIAAYagAAAAECpxjUQPhgg1hZP6+CkUzBJMcyH5Mhn6mENYrdq4w0Rn/7U5aVClZ1TIGeBptyQxOA==", "62346ed7-8c8a-46de-b5aa-15d4c3f7ef18" });
         }
 
         /// <inheritdoc />
@@ -37,7 +37,7 @@ namespace BlogManagementSystem.Migrations
                 keyColumn: "Id",
                 keyValue: new Guid("be46be6a-511b-46bc-ad06-0efd6ee72647"),
                 columns: new[] { "ConcurrencyStamp", "JoinedDate", "PasswordHash", "SecurityStamp" },
-                values: new object[] { "10269568-8725-4ab7-a099-a56ff9297750", new DateTime(2026, 2, 20, 4, 31, 26, 992, DateTimeKind.Utc).AddTicks(5855), "AQAAAAIAAYagAAAAEHYB2R8RohRvFMevFPUwMVZBqqnUymsogZaTHXFqg3eyJ+6e2WAH4jGo2K7cbmHNHw==", "3d5dd695-8a7c-4e37-943b-7c20791bb3ed" });
+                values: new object[] { "4235b11b-ecdc-46f9-9544-5d4ff3645f46", new DateTime(2026, 2, 21, 20, 48, 59, 853, DateTimeKind.Utc).AddTicks(9409), "AQAAAAIAAYagAAAAEEmu9j9KP1I43ptegKcVs6Zh2GiMtRueU4yE8QMldsaxQBxaj2dj3UvOjBkn7pGHhA==", "42f7fed2-e317-45a6-a11a-33dbe6c6719f" });
 
             migrationBuilder.UpdateData(
                 schema: "identity",
@@ -45,7 +45,7 @@ namespace BlogManagementSystem.Migrations
                 keyColumn: "Id",
                 keyValue: new Guid("c18365ae-e740-41fe-9c79-014c646815eb"),
                 columns: new[] { "ConcurrencyStamp", "JoinedDate", "PasswordHash", "SecurityStamp" },
-                values: new object[] { "9ef9acd7-4892-4796-92b3-bcead667971a", new DateTime(2026, 2, 20, 4, 31, 26, 992, DateTimeKind.Utc).AddTicks(5847), "AQAAAAIAAYagAAAAEELbWF3X9q8s6El9va3lGw1mMF+vzzrRiY4Upe6gc4eAz7c2jG4XJ277EnRebEGcHw==", "f8ac91d6-3100-4da2-b88f-52719c37491e" });
+                values: new object[] { "e195f0b0-7613-44dc-aace-944ef48aaea1", new DateTime(2026, 2, 21, 20, 48, 59, 853, DateTimeKind.Utc).AddTicks(9378), "AQAAAAIAAYagAAAAEIf1hVRyHp8VDciWFlpiN2/UvD3PZ747C8CM3HbdpHvKgNgs6ZVlxyziA+fO4pa4SQ==", "4e5998ca-a2e5-411a-ab9a-673386269278" });
         }
     }
 }

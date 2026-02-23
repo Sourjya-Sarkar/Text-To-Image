@@ -24,7 +24,8 @@ namespace Blog_Management_System.Services
         {
             return await _contentRepository.GetContentById(Id, cancellationToken);
         }
-        public async Task<(List<Content> Items, int TotalCount)> GetPagedContentAsync(int pageNumber, int pageSize, CancellationToken cancellationtoken)
+        public async Task<(List<Content> Items, int TotalCount)> GetPagedContentAsync(int pageNumber, int pageSize, 
+            CancellationToken cancellationtoken)
         {
             var query = _contentRepository.GetAllQuery();
 

@@ -182,39 +182,39 @@ namespace BlogManagementSystem.Migrations
                         {
                             Id = new Guid("c18365ae-e740-41fe-9c79-014c646815eb"),
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "d5733752-65a7-4c67-884b-181b915cd8df",
-                            Email = "admin@blog.com",
+                            ConcurrencyStamp = "3752d9c1-bd10-43c7-80a3-0a96fd005109",
+                            Email = "admin@mail.com",
                             EmailConfirmed = true,
                             FullName = "Admin User",
-                            JoinedDate = new DateTime(2026, 2, 20, 5, 35, 27, 561, DateTimeKind.Utc).AddTicks(3307),
+                            JoinedDate = new DateTime(2026, 2, 22, 19, 3, 2, 438, DateTimeKind.Utc).AddTicks(9260),
                             LockoutEnabled = false,
-                            NormalizedEmail = "ADMIN@BLOG.COM",
-                            NormalizedUserName = "ADMIN@BLOG.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEE/7To7DiNPFKkPVhYdUEufkoNHJQY3nzR0UPrz5yjcHOiyvJtD8+oou0ioZIuGQmQ==",
+                            NormalizedEmail = "ADMIN@MAIL.COM",
+                            NormalizedUserName = "ADMIN",
+                            PasswordHash = "AQAAAAIAAYagAAAAECpxjUQPhgg1hZP6+CkUzBJMcyH5Mhn6mENYrdq4w0Rn/7U5aVClZ1TIGeBptyQxOA==",
                             PhoneNumberConfirmed = false,
                             RoleId = new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"),
-                            SecurityStamp = "940b037f-3ac3-4e25-b382-1cb64b36d7e8",
+                            SecurityStamp = "62346ed7-8c8a-46de-b5aa-15d4c3f7ef18",
                             TwoFactorEnabled = false,
-                            UserName = "admin@blog.com"
+                            UserName = "admin"
                         },
                         new
                         {
                             Id = new Guid("be46be6a-511b-46bc-ad06-0efd6ee72647"),
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "f525d16e-c902-4bc5-a464-4c165051feea",
-                            Email = "admin2@blog.com",
+                            ConcurrencyStamp = "b98b9115-37d6-4351-9e51-525c3170fe9f",
+                            Email = "admin2@mail.com",
                             EmailConfirmed = true,
                             FullName = "Secondary Admin User",
-                            JoinedDate = new DateTime(2026, 2, 20, 5, 35, 27, 561, DateTimeKind.Utc).AddTicks(3315),
+                            JoinedDate = new DateTime(2026, 2, 22, 19, 3, 2, 438, DateTimeKind.Utc).AddTicks(9290),
                             LockoutEnabled = false,
-                            NormalizedEmail = "ADMIN2@BLOG.COM",
-                            NormalizedUserName = "ADMIN2@BLOG.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEB+9LTNsrM1kiqkBpf7kFsdDdHxvTna5daDKuWGZe2O4Q2MIfy+fEV6jnbUbTZGDDg==",
+                            NormalizedEmail = "ADMIN2@MAIL.COM",
+                            NormalizedUserName = "ADMIN2",
+                            PasswordHash = "AQAAAAIAAYagAAAAEGH3e/9ayTZxu276a1skKMc5iWzQF64fgCAXaMx1VvQnUAqPiisUGsjzZbMTE+x60A==",
                             PhoneNumberConfirmed = false,
                             RoleId = new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"),
-                            SecurityStamp = "5a871184-f0e0-4710-9a77-45d06ba46296",
+                            SecurityStamp = "e4afdbd3-4509-47a3-a2b8-9e81d81249a5",
                             TwoFactorEnabled = false,
-                            UserName = "admin2@blog.com"
+                            UserName = "admin2"
                         });
                 });
 
@@ -305,6 +305,11 @@ namespace BlogManagementSystem.Migrations
                         new
                         {
                             UserId = new Guid("c18365ae-e740-41fe-9c79-014c646815eb"),
+                            RoleId = new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd")
+                        },
+                        new
+                        {
+                            UserId = new Guid("be46be6a-511b-46bc-ad06-0efd6ee72647"),
                             RoleId = new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd")
                         });
                 });

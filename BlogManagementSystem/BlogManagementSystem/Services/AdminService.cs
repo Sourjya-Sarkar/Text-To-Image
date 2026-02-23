@@ -10,10 +10,12 @@ namespace BlogManagementSystem.Services
     public class AdminService : IAdminService
     {
         private readonly UserManager<User> _userManager;
+        private readonly RoleManager<Role> _roleManager;
 
-        public AdminService(UserManager<User> userManager)
+        public AdminService(UserManager<User> userManager, RoleManager<Role> roleManager)
         {
             _userManager = userManager;
+            _roleManager = roleManager;
         }
 
         public async Task<IEnumerable<User>> GetAllUsersAsync()
@@ -31,6 +33,30 @@ namespace BlogManagementSystem.Services
             {
                 finalUsername = $"{baseUsername}{tempCount++}";
             }
+            var userExists = await _userManager.FindByEmailAsync(model.Email);
+            if (userExists != null)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Code = "DuplicateEmail",
+                    Description = "User with this email already exists."
+                });
+            }
+
+            if (!string.IsNullOrEmpty(model.PhoneNumber))
+            {
+                var phoneExists = await _userManager.Users
+                    .AnyAsync(u => u.PhoneNumber == model.PhoneNumber);
+
+                if (phoneExists)
+                {
+                    return IdentityResult.Failed(new IdentityError
+                    {
+                        Code = "DuplicatePhoneNumber",
+                        Description = "This phone number is already in use."
+                    });
+                }
+            }
 
             var user = new User
             {
@@ -39,13 +65,18 @@ namespace BlogManagementSystem.Services
                 FullName = model.FullName,
                 PhoneNumber = model.PhoneNumber,
                 JoinedDate = DateTime.UtcNow,
-                RoleId = ProjectConstants.MemberRoleId
+                RoleId = model.SelectedRoleId,
+                EmailConfirmed = true
             };
 
             var result = await _userManager.CreateAsync(user, model.Password);
             if (result.Succeeded)
             {
-                await _userManager.AddToRoleAsync(user, ProjectConstants.MemberRole);
+                var role = await _roleManager.FindByIdAsync(model.SelectedRoleId.ToString());
+                if (role != null)
+                {
+                    await _userManager.AddToRoleAsync(user, role.Name);
+                }
             }
             return result;
         }

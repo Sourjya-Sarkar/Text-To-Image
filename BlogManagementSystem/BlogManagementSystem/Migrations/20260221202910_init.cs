@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace BlogManagementSystem.Migrations
 {
     /// <inheritdoc />
-    public partial class addRoleIdToUser : Migration
+    public partial class init : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -222,7 +222,11 @@ namespace BlogManagementSystem.Migrations
                 schema: "identity",
                 table: "AspNetUsers",
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "FullName", "JoinedDate", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "RoleId", "SecurityStamp", "TwoFactorEnabled", "UserName" },
-                values: new object[] { new Guid("c18365ae-e740-41fe-9c79-014c646815eb"), 0, "cc0c045c-cf23-4f29-b654-793addc6a2e5", "admin@blog.com", true, "Admin User", new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), false, null, "ADMIN@BLOG.COM", "ADMIN@BLOG.COM", "AQAAAAIAAYagAAAAEE7Vk/q+mHCdBCuoGDzIvwqKxZj5aY+arlZU8Qn7HLijcCwsZXWVJcuPQ1pecNwBzQ==", null, false, new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"), "0620ba94-9342-4f38-a9f8-58ce4ab86923", false, "admin@blog.com" });
+                values: new object[,]
+                {
+                    { new Guid("be46be6a-511b-46bc-ad06-0efd6ee72647"), 0, "dcd86063-dcf6-4cc7-af9e-0cdc9782beb6", "admin2@mail.com", true, "Secondary Admin User", new DateTime(2026, 2, 21, 20, 29, 8, 911, DateTimeKind.Utc).AddTicks(9021), false, null, "ADMIN2@MAIL.COM", "ADMIN2", "AQAAAAIAAYagAAAAEM+wwQ1PkLddOKWTUpQKQoW02Kmc4ermUfi7JORM8OaDpxuRpDzcqZLuJ8O1FjErRw==", null, false, new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"), "43c9c407-1bfe-44e9-875b-3a0395110ee5", false, "admin2" },
+                    { new Guid("c18365ae-e740-41fe-9c79-014c646815eb"), 0, "e5816059-1388-40d8-890d-a3f66de9c1da", "admin@mail.com", true, "Admin User", new DateTime(2026, 2, 21, 20, 29, 8, 911, DateTimeKind.Utc).AddTicks(9009), false, null, "ADMIN@MAIL.COM", "ADMIN", "AQAAAAIAAYagAAAAEFt1lQ8h/4DvUW2o2JaOUvYcdyQVDgPBZoCB+uw1pI3J3JrjhjseCkfXgEjs1CuYwA==", null, false, new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"), "f05c0c32-3cf1-4cd1-8e10-b42fff02159c", false, "admin" }
+                });
 
             migrationBuilder.InsertData(
                 schema: "identity",
