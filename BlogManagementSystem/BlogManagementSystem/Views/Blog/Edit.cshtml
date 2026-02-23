@@ -16,29 +16,26 @@
                 <input type="hidden" asp-for="AuthorId" />
                 <div asp-validation-summary="All" class="text-danger"></div>
 
-              
-                    <div class="col-md-6 mb-3">
-                        <label asp-for="Name" class="form-label fw-bold">Name</label>
-                        <input asp-for="Name" class="form-control" placeholder="Internal reference name..." />
-                        <span asp-validation-for="Name" class="text-danger"></span>
-                    </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Name" class="form-label fw-bold">Name</label>
+                    <input asp-for="Name" class="form-control" placeholder="Internal reference name..." />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
 
-                    <div class="col-md-6 mb-3">
-                        <label asp-for="Header" class="form-label fw-bold">Header</label>
-                        <textarea asp-for="Header" class="form-control" placeholder="Title [Metadata]"></textarea>
-                        <span asp-validation-for="Header" class="text-danger"></span>
-                    </div>
-           
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Header" class="form-label fw-bold">Header</label>
+          
+                    <textarea asp-for="Header" class="form-control" rows="4">@Model.Header</textarea>
+                </div>
+
                 <div class="mb-3">
                     <label asp-for="Body" class="form-label fw-bold">Document Body</label>
-                    <textarea asp-for="Body" id="BodyEditor" class="form-control"></textarea>
-                    <span asp-validation-for="Body" class="text-danger"></span>
+                    <textarea asp-for="Body" id="BodyEditor" class="form-control" rows="10">@Model.Body</textarea>
                 </div>
 
                 <div class="mb-3">
                     <label asp-for="Footer" class="form-label fw-bold">Footer (Optional)</label>
-                    <textarea asp-for="Footer" class="form-control" rows="2" placeholder="References or bottom notes..."></textarea>
-                    <span asp-validation-for="Footer" class="text-danger"></span>
+                    <textarea asp-for="Footer" class="form-control" rows="2">@Model.Footer</textarea>
                 </div>
 
                 <hr />
