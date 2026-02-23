@@ -24,7 +24,7 @@ namespace Blog_Management_System.Services
         {
             return await _contentRepository.GetContentById(Id, cancellationToken);
         }
-        public async Task<(List<Content> Items, int TotalCount)> GetPagedContentAsync(int pageNumber, int pageSize, 
+        public async Task<(List<Content> Items, int TotalCount)> GetPagedContentAsync(int pageNumber, int pageSize,
             CancellationToken cancellationtoken)
         {
             var query = _contentRepository.GetAllQuery();
@@ -42,12 +42,14 @@ namespace Blog_Management_System.Services
         {
             _htmlSanitizer.AllowedTags.Add("html");
             _htmlSanitizer.AllowedTags.Add("head");
+            _htmlSanitizer.AllowedTags.Add("title");
             _htmlSanitizer.AllowedTags.Add("body");
             _htmlSanitizer.AllowedTags.Add("style");
             _htmlSanitizer.AllowedTags.Add("link");
             _htmlSanitizer.AllowedTags.Add("meta");
             _htmlSanitizer.AllowedTags.Add("svg");
             _htmlSanitizer.AllowedTags.Add("use");
+            _htmlSanitizer.AllowedTags.Add("img");
 
             _htmlSanitizer.AllowedAttributes.Add("class");
             _htmlSanitizer.AllowedAttributes.Add("id");
@@ -60,7 +62,8 @@ namespace Blog_Management_System.Services
             _htmlSanitizer.AllowedAttributes.Add("content");
             _htmlSanitizer.AllowedAttributes.Add("charset");
 
-            content.Header = _htmlSanitizer.Sanitize(content.Header);
+
+            //content.Header = _htmlSanitizer.Sanitize(content.Header);
             content.Body = _htmlSanitizer.Sanitize(content.Body);
 
             if (content.Id == Guid.Empty)
@@ -81,12 +84,14 @@ namespace Blog_Management_System.Services
         {
             _htmlSanitizer.AllowedTags.Add("html");
             _htmlSanitizer.AllowedTags.Add("head");
+            _htmlSanitizer.AllowedTags.Add("title");
             _htmlSanitizer.AllowedTags.Add("body");
             _htmlSanitizer.AllowedTags.Add("style");
             _htmlSanitizer.AllowedTags.Add("link");
             _htmlSanitizer.AllowedTags.Add("meta");
             _htmlSanitizer.AllowedTags.Add("svg");
             _htmlSanitizer.AllowedTags.Add("use");
+            _htmlSanitizer.AllowedTags.Add("img");
 
             _htmlSanitizer.AllowedAttributes.Add("class");
             _htmlSanitizer.AllowedAttributes.Add("id");
@@ -99,7 +104,7 @@ namespace Blog_Management_System.Services
             _htmlSanitizer.AllowedAttributes.Add("content");
             _htmlSanitizer.AllowedAttributes.Add("charset");
 
-            content.Header = _htmlSanitizer.Sanitize(content.Header);
+            // content.Header = _htmlSanitizer.Sanitize(content.Header);
             content.Body = _htmlSanitizer.Sanitize(content.Body);
 
             if (!string.IsNullOrWhiteSpace(content.Name))

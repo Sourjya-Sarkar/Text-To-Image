@@ -48,6 +48,15 @@
         }
 
         @Html.Raw(Model.Body)
+    @if (!string.IsNullOrEmpty(Model.Footer))
+    {
+        <footer class="mt-5 pb-5">
+            <div class="container">
+                <hr class="my-4" style="opacity: 0.1;" />
+                @Html.Raw(Model.Footer)
+            </div>
+        </footer>
+    }
 
         <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
