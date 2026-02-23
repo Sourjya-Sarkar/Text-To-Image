@@ -71,29 +71,6 @@ footer {
     text-transform: uppercase;
     letter-spacing: 1px;
 }
-/*
-.btn-admin-sharp {
-    background-color: #ffc107 !important; 
-    color: #212529 !important; 
-    border-radius: 0 !important; 
-    font-weight: 800;
-    font-size: 0.75rem;
-    letter-spacing: 1px;
-    padding: 5px 15px !important;
-    text-transform: uppercase;
-    border: 1px solid #ffc107;
-    transition: all 0.2s ease-in-out;
-    display: inline-block;
-}
-
-    .btn-admin-sharp:hover {
-        background-color: #212529 !important;
-        color: #ffc107 !important;
-        border: 1px solid #ffc107;
-        box-shadow: 3px 3px 0px #ffc107;
-        transform: translate(-2px, -2px);
-    }*/
-
 
 .btn-create-sharp {
     background-color: #0dcaf0 !important;
@@ -138,28 +115,6 @@ footer {
         box-shadow: 3px 3px 0px #134700;
         transform: translate(-2px, -2px);
     }
-/*
-.btn-blogs-sharp {
-    background-color: #ffffff !important;
-    color: #212529 !important;
-    border-radius: 0 !important;
-    font-weight: 800;
-    font-size: 0.75rem;
-    letter-spacing: 1px;
-    padding: 5px 15px !important;
-    text-transform: uppercase;
-    border: 1px solid #ffffff;
-    transition: all 0.2s ease-in-out;
-    display: inline-block;
-}
-
-    .btn-blogs-sharp:hover {
-        background-color: #212529 !important;
-        color: #ffffff !important;
-        border: 1px solid #ffffff;
-        box-shadow: 3px 3px 0px #ffffff;
-        transform: translate(-2px, -2px);
-    }*/
 
 h1.display-4 {
     letter-spacing: -1px;
@@ -190,3 +145,70 @@ h1.display-4 {
     .nav-hover-effect:hover {
         color: #ffc107 !important; 
     }
+.details-nav-overlay {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    display:flex;
+    z-index: 99999;
+}
+.details-nav-overlay, .admin-controls-overlay {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 8px 15px;
+    border-radius: 4px;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.admin-controls-overlay {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 99999;
+    display: flex;
+    gap: 1.5rem;
+}
+
+
+.btn-minimalist {
+    background: transparent;
+    color: #6c757d;
+    border: none;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    padding: 5px 0;
+    transition: all 0.3s ease;
+    border-bottom: 2px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+    .btn-minimalist:hover {
+        color: #212529;
+        border-bottom: 2px solid #212529;
+        text-decoration: none;
+    }
+
+    .btn-minimalist span {
+        margin-right: 8px;
+        font-size: 1.1rem;
+    }
+
+.btn-minimalist-edit:hover {
+    color: #ffc107;
+    border-bottom-color: #ffc107;
+}
+
+.btn-minimalist-delete:hover {
+    color: #dc3545;
+    border-bottom-color: #dc3545;
+}
+
+.modal {
+    font-family: sans-serif;
+}
