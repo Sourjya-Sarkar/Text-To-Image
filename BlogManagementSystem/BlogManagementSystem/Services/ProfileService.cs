@@ -8,7 +8,11 @@ namespace BlogManagementSystem.Services
     {
         private readonly UserManager<User> _userManager;
 
-        public ProfileService(UserManager<User> userManager) => _userManager = userManager;
+        public ProfileService(UserManager<User> userManager)
+        {
+
+            _userManager = userManager;
+        }
 
         public async Task<User> GetProfileAsync(string userId)
             => await _userManager.FindByIdAsync(userId);

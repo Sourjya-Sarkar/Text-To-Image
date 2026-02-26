@@ -1,0 +1,53 @@
+﻿@model BlogManagementSystem.Models.User
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-xl-5 col-lg-6 col-md-8">
+            <form asp-controller="Profile" asp-action="UpdateSettings" method="post">
+                <div class="profile-container">
+                    <header class="profile-header">
+                        <h1>Account Settings</h1>
+                        <p>Refine your personal information and security</p>
+                    </header>
+
+                    <div class="profile-card">
+                        <div class="field-group">
+                            <div class="field-content w-100">
+                                <label asp-for="FullName" class="field-label">Full Name</label>
+                                <input asp-for="FullName" class="field-input" placeholder="Enter your name" />
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <div class="field-content w-100">
+                                <label asp-for="PhoneNumber" class="field-label">Phone Number</label>
+                                <input asp-for="PhoneNumber" class="field-input" placeholder="Enter phone number" />
+                            </div>
+                        </div>
+
+                        <div class="field-group disabled">
+                            <div class="field-content w-100">
+                                <span class="field-label">Email Address</span>
+                                <span class="field-value text-muted">@Model.Email</span>
+                                <input type="hidden" asp-for="Email" />
+                            </div>
+                            <span class="status-tag">Locked</span>
+                        </div>
+
+                        <div class="field-group no-border">
+                            <div class="field-content w-100">
+                                <label class="field-label">New Password</label>
+                                <input type="password" name="NewPassword" class="field-input" placeholder="Leave blank to keep current" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="footer-actions d-flex flex-column align-items-center">
+                        <a asp-controller="Profile" asp-action="Update" button type="submit" class="btn-update-main">Update Profile</a>
+                        <a asp-action="Index" class="back-link mt-3">Cancel Changes</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

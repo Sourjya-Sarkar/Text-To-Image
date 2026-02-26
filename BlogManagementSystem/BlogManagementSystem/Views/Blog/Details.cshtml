@@ -1,4 +1,4 @@
-﻿@model BlogManagementSystem.Models.Content
+﻿@model ContentViewModel
 
 @{
     Layout = null;
@@ -12,8 +12,6 @@
 
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-
-
 
     @if (Model.Header != null && Model.Header.Contains("<"))
     {

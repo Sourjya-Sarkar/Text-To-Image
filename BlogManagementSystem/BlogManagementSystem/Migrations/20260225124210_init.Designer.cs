@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BlogManagementSystem.Migrations
 {
     [DbContext(typeof(BlogManagementDbContext))]
-    [Migration("20260222190303_addRoleSelect")]
-    partial class addRoleSelect
+    [Migration("20260225124210_init")]
+    partial class init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -185,18 +185,18 @@ namespace BlogManagementSystem.Migrations
                         {
                             Id = new Guid("c18365ae-e740-41fe-9c79-014c646815eb"),
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "3752d9c1-bd10-43c7-80a3-0a96fd005109",
+                            ConcurrencyStamp = "577af00a-4827-4073-86ef-c90d4a310856",
                             Email = "admin@mail.com",
                             EmailConfirmed = true,
                             FullName = "Admin User",
-                            JoinedDate = new DateTime(2026, 2, 22, 19, 3, 2, 438, DateTimeKind.Utc).AddTicks(9260),
+                            JoinedDate = new DateTime(2026, 2, 25, 12, 42, 9, 806, DateTimeKind.Utc).AddTicks(5640),
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@MAIL.COM",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAECpxjUQPhgg1hZP6+CkUzBJMcyH5Mhn6mENYrdq4w0Rn/7U5aVClZ1TIGeBptyQxOA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEELCCz8yYen7mSenH8AMdjpIc/XhVDh6ShPYH1jUGThnYh42lnguu4VqikM+Y4+G7A==",
                             PhoneNumberConfirmed = false,
                             RoleId = new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"),
-                            SecurityStamp = "62346ed7-8c8a-46de-b5aa-15d4c3f7ef18",
+                            SecurityStamp = "72d41178-30da-4122-ad5a-a4c6803c0ea2",
                             TwoFactorEnabled = false,
                             UserName = "admin"
                         },
@@ -204,18 +204,18 @@ namespace BlogManagementSystem.Migrations
                         {
                             Id = new Guid("be46be6a-511b-46bc-ad06-0efd6ee72647"),
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "b98b9115-37d6-4351-9e51-525c3170fe9f",
+                            ConcurrencyStamp = "170fa719-a335-450b-8d0c-1ff77cd3778d",
                             Email = "admin2@mail.com",
                             EmailConfirmed = true,
                             FullName = "Secondary Admin User",
-                            JoinedDate = new DateTime(2026, 2, 22, 19, 3, 2, 438, DateTimeKind.Utc).AddTicks(9290),
+                            JoinedDate = new DateTime(2026, 2, 25, 12, 42, 9, 806, DateTimeKind.Utc).AddTicks(5652),
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN2@MAIL.COM",
                             NormalizedUserName = "ADMIN2",
-                            PasswordHash = "AQAAAAIAAYagAAAAEGH3e/9ayTZxu276a1skKMc5iWzQF64fgCAXaMx1VvQnUAqPiisUGsjzZbMTE+x60A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEGO/sgCC6hnX5U4kA42pdmxn3Q88DVZi0MNS74XSMwvUBVSyOb1HZd+addyQyy7dw==",
                             PhoneNumberConfirmed = false,
                             RoleId = new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"),
-                            SecurityStamp = "e4afdbd3-4509-47a3-a2b8-9e81d81249a5",
+                            SecurityStamp = "e433f149-0ebe-4f0b-9e34-bf4c8b225b7b",
                             TwoFactorEnabled = false,
                             UserName = "admin2"
                         });

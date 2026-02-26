@@ -1,4 +1,4 @@
-﻿@model BlogManagementSystem.Models.Content;
+﻿@model ContentViewModel;
 
 @{
     ViewData["Title"] = "Create Blog ";
@@ -30,7 +30,7 @@
 
                     <div class="col-md-6 mb-3">
                         <label asp-for="Header" class="form-label fw-bold">Header</label>
-                        <textarea asp-for="Header" class="form-control" placeholder="Title [Metadata]"></textarea>
+                        <textarea asp-for="Header" id="HeaderEditor" class="form-control" placeholder="Title [Metadata]"></textarea>
                         <span asp-validation-for="Header" class="text-danger"></span>
                     </div>
       
@@ -75,6 +75,22 @@
 
                 startupMode: 'source'
             });
+        });
+        CKEDITOR.replace('HeaderEditor', {
+                 enterMode: CKEDITOR.ENTER_BR,
+                        shiftEnterMode: CKEDITOR.ENTER_P,
+                        autoParagraph: false,
+                        allowedContent: true,
+                        entities: false,
+                        basicEntities: false,
+            height: 150,
+         toolbar: [
+              { name: 'document', items: ['Source'] },
+                { name: 'basicstyles', items: ['Bold', 'Italic', 'Underline', 'Strike'] },
+                { name: 'paragraph', items: ['NumberedList', 'BulletedList'] },
+                { name: 'links', items: ['Link', 'Unlink'] },
+                { name: 'tools', items: ['Maximize'] }
+            ]
         });
     </script>
 

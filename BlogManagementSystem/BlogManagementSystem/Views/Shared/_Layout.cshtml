@@ -39,13 +39,20 @@
                                 </li>
                             }
 
-                            <li class="nav-item d-flex align-items-center border-start ps-3" style="border-color: #444 !important;">
-                                <img src="~/default-user.png" class="me-2" style="width:28px; height:28px; border: 1px solid #666; border-radius:50%; object-fit: cover;"
-                                     asp-append-version="true" alt="User Image" />
-                                <span class="small fw-bold text-uppercase me-3" style="color: #bbb; letter-spacing: 0.5px;">
-                                    @User.Identity.Name?.Split('@')[0]
-                                </span>
-                            </li>
+                        <li class="nav-item d-flex align-items-center border-start ps-3" style="border-color: #444 !important;">
+
+                            <a asp-controller="Profile" asp-action="Settings" class="d-flex align-items-center text-decoration-none">
+                                <img src="~/default-user.png"
+                                     class="me-2"
+                                     style="width:28px; height:28px; border: 1px solid #666; border-radius:50%; object-fit: cover;"
+                                     asp-append-version="true"
+                                     alt="User Image" />
+                            </a>
+
+                            <span class="small fw-bold text-uppercase me-3" style="color: #bbb; letter-spacing: 0.5px;">
+                                @User.Identity.Name?.Split('@')[0]
+                            </span>
+                        </li>
 
                             <li class="nav-item">
                                 <form class="form-inline" asp-controller="Auth" asp-action="Logout" method="post">

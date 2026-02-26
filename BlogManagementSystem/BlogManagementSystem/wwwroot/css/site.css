@@ -289,3 +289,127 @@ h1.display-4 {
     min-width: 50px;
     padding: 8px;
 }
+
+/* Minimalist Design System */
+.profile-container {
+    padding: 20px 0;
+}
+
+.profile-header {
+    margin-bottom: 40px;
+}
+
+    .profile-header h1 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        letter-spacing: -0.5px;
+        margin-bottom: 8px;
+        color: #1a1a1a;
+    }
+
+    .profile-header p {
+        color: #666;
+        font-size: 0.95rem;
+    }
+
+.profile-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 30px; 
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column; 
+    padding: 24px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.2s ease;
+}
+
+    .field-group:hover {
+        background: #fafafa;
+    }
+
+    .field-group.no-border {
+        border-bottom: none;
+    }
+
+    .field-group.disabled {
+        background: #fdfdfd;
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+
+.field-label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #999;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+
+.field-input {
+    width: 100%;
+    border: 1px solid transparent;
+    padding: 4px 0;
+    font-size: 1rem;
+    color: #1a1a1a;
+    font-weight: 400;
+    background: transparent;
+    outline: none;
+    transition: all 0.2s;
+}
+
+    .field-input:focus {
+        border-bottom: 1px solid #1a1a1a;
+    }
+
+.field-value {
+    display: block;
+    font-size: 1rem;
+    color: #1a1a1a;
+    font-weight: 400;
+}
+
+/* Single Main Action Button */
+.btn-update-main {
+    display: inline-block;
+    width: 100%;
+    background: #1a1a1a;
+    color: #ffffff;
+    border: 1px solid #1a1a1a;
+    padding: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+    .btn-update-main:hover {
+        background: #ffffff;
+        color: #1a1a1a;
+    }
+
+.footer-actions {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.back-link {
+    color: #999;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+}
+
+    .back-link:hover {
+        color: #1a1a1a;
+    }

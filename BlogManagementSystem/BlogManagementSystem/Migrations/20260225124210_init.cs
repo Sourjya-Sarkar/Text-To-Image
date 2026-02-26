@@ -224,15 +224,19 @@ namespace BlogManagementSystem.Migrations
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "FullName", "JoinedDate", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "RoleId", "SecurityStamp", "TwoFactorEnabled", "UserName" },
                 values: new object[,]
                 {
-                    { new Guid("be46be6a-511b-46bc-ad06-0efd6ee72647"), 0, "dcd86063-dcf6-4cc7-af9e-0cdc9782beb6", "admin2@mail.com", true, "Secondary Admin User", new DateTime(2026, 2, 21, 20, 29, 8, 911, DateTimeKind.Utc).AddTicks(9021), false, null, "ADMIN2@MAIL.COM", "ADMIN2", "AQAAAAIAAYagAAAAEM+wwQ1PkLddOKWTUpQKQoW02Kmc4ermUfi7JORM8OaDpxuRpDzcqZLuJ8O1FjErRw==", null, false, new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"), "43c9c407-1bfe-44e9-875b-3a0395110ee5", false, "admin2" },
-                    { new Guid("c18365ae-e740-41fe-9c79-014c646815eb"), 0, "e5816059-1388-40d8-890d-a3f66de9c1da", "admin@mail.com", true, "Admin User", new DateTime(2026, 2, 21, 20, 29, 8, 911, DateTimeKind.Utc).AddTicks(9009), false, null, "ADMIN@MAIL.COM", "ADMIN", "AQAAAAIAAYagAAAAEFt1lQ8h/4DvUW2o2JaOUvYcdyQVDgPBZoCB+uw1pI3J3JrjhjseCkfXgEjs1CuYwA==", null, false, new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"), "f05c0c32-3cf1-4cd1-8e10-b42fff02159c", false, "admin" }
+                    { new Guid("be46be6a-511b-46bc-ad06-0efd6ee72647"), 0, "170fa719-a335-450b-8d0c-1ff77cd3778d", "admin2@mail.com", true, "Secondary Admin User", new DateTime(2026, 2, 25, 12, 42, 9, 806, DateTimeKind.Utc).AddTicks(5652), false, null, "ADMIN2@MAIL.COM", "ADMIN2", "AQAAAAIAAYagAAAAEEGO/sgCC6hnX5U4kA42pdmxn3Q88DVZi0MNS74XSMwvUBVSyOb1HZd+addyQyy7dw==", null, false, new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"), "e433f149-0ebe-4f0b-9e34-bf4c8b225b7b", false, "admin2" },
+                    { new Guid("c18365ae-e740-41fe-9c79-014c646815eb"), 0, "577af00a-4827-4073-86ef-c90d4a310856", "admin@mail.com", true, "Admin User", new DateTime(2026, 2, 25, 12, 42, 9, 806, DateTimeKind.Utc).AddTicks(5640), false, null, "ADMIN@MAIL.COM", "ADMIN", "AQAAAAIAAYagAAAAEELCCz8yYen7mSenH8AMdjpIc/XhVDh6ShPYH1jUGThnYh42lnguu4VqikM+Y4+G7A==", null, false, new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"), "72d41178-30da-4122-ad5a-a4c6803c0ea2", false, "admin" }
                 });
 
             migrationBuilder.InsertData(
                 schema: "identity",
                 table: "AspNetUserRoles",
                 columns: new[] { "RoleId", "UserId" },
-                values: new object[] { new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"), new Guid("c18365ae-e740-41fe-9c79-014c646815eb") });
+                values: new object[,]
+                {
+                    { new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"), new Guid("be46be6a-511b-46bc-ad06-0efd6ee72647") },
+                    { new Guid("6bba9ef1-2fec-44d9-87c2-556f1136bcfd"), new Guid("c18365ae-e740-41fe-9c79-014c646815eb") }
+                });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",

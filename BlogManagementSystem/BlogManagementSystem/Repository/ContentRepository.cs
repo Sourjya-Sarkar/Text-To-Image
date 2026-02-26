@@ -17,7 +17,7 @@ namespace Blog_Management_System.Repository
         {
             return await _context.content.Include(c => c.Author).ToListAsync(cancellationToken);
         }
-        public IQueryable<Content> GetAllQuery()
+        public IQueryable<Content> GetAllAuthor()
         {
             return _context.content.Include(c => c.Author);
         }
@@ -52,6 +52,7 @@ namespace Blog_Management_System.Repository
             _context.content.Remove(content);
         }
         #endregion
+
 
         #region "Save Changes Repository"
         public async Task<bool> SaveChangesAsync(CancellationToken cancellationToken)

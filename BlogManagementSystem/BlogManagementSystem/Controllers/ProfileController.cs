@@ -4,7 +4,6 @@ using BlogManagementSystem.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using BlogManagementSystem.Services;
 
 namespace BlogManagementSystem.Controllers
 {
@@ -39,7 +38,7 @@ namespace BlogManagementSystem.Controllers
             if (result.Succeeded)
             {
                 TempData["Success"] = "Password updated successfully.";
-                return RedirectToAction("Settings");
+                return RedirectToAction(nameof(Settings));
             }
 
             foreach (var error in result.Errors)
@@ -56,10 +55,10 @@ namespace BlogManagementSystem.Controllers
 
             if (result.Succeeded)
             {
-                await _signInManager.SignOutAsync(); 
+                await _signInManager.SignOutAsync();
                 return RedirectToAction("Login", "Auth");
             }
             return RedirectToAction(nameof(Settings));
-        } 
+        }
     }
 }

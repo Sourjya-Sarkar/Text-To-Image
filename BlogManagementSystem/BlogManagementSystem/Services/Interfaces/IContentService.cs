@@ -1,15 +1,15 @@
-﻿using BlogManagementSystem.Models;
+﻿using BlogManagementSystem.Views.ViewModel;
 
 namespace Blog_Management_System.Services.Interfaces
 {
     public interface IContentService
     {
-        public Task<IEnumerable<Content>> GetContentAsync(CancellationToken cancellationToken);
-        public Task<Content> GetContentDetailsAsync(Guid Id, CancellationToken cancellationToken);
-        public Task<(List<Content> Items, int TotalCount)> GetPagedContentAsync(int pageNumber, int pageSize, CancellationToken cancellation);
-        public Task CreateContentAsync(Content content, Guid currentUserId, CancellationToken cancellationToken);
-        public Task UpdateContentAsync(Content content, CancellationToken cancellationToken);
-        public Task DeleteContentAsync(Guid Id, CancellationToken cancellationToken);
+        Task<IEnumerable<ContentViewModel>> GetContentAsync(CancellationToken cancellationToken);
+        Task<ContentViewModel> GetContentDetailsAsync(Guid Id, CancellationToken cancellationToken);
+        Task<(List<ContentViewModel> Items, int TotalCount, int ActualPage)> GetPagedContentAsync(int pageNumber, int pageSize, CancellationToken cancellation);
+        Task CreateContentAsync(ContentViewModel contentViewModel, Guid currentUserId, CancellationToken cancellationToken);
+        Task UpdateContentAsync(ContentViewModel contentViewModel, CancellationToken cancellationToken);
+        Task DeleteContentAsync(Guid Id, CancellationToken cancellationToken);
 
     }
 }

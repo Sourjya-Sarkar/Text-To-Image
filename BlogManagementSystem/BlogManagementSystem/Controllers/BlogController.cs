@@ -1,5 +1,6 @@
 ﻿using Blog_Management_System.Services.Interfaces;
 using BlogManagementSystem.Models;
+using BlogManagementSystem.Views.ViewModel;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -17,12 +18,16 @@ namespace BlogManagementSystem.Controllers
         }
 
         [Authorize]
+
         public async Task<IActionResult> Index(int page = 1, CancellationToken cancellationtoken = default)
         {
             int pageSize = 5;
-            var (items, totalCount) = await _contentService.GetPagedContentAsync(page, pageSize, cancellationtoken);
-
-            ViewBag.CurrentPage = page;
+            var (items, totalCount, actualPage) = await _contentService.GetPagedContentAsync(page, pageSize, cancellationtoken);
+            if (page != actualPage)
+            {
+                return RedirectToAction(nameof(Index), new { page = actualPage });
+            }
+            ViewBag.CurrentPage = actualPage;
             ViewBag.TotalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
             return View(items);
         }
@@ -31,13 +36,11 @@ namespace BlogManagementSystem.Controllers
         public async Task<IActionResult> Details(Guid Id, CancellationToken cancellationToken)
         {
             var content = await _contentService.GetContentDetailsAsync(Id, cancellationToken);
-
             if (content == null)
             {
                 TempData["ErrorMessage"] = "The requested article was not found.";
                 return RedirectToAction(nameof(Index));
             }
-
             return View(content);
         }
 
@@ -47,31 +50,26 @@ namespace BlogManagementSystem.Controllers
 
         [HttpPost]
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> Create(Content content, CancellationToken cancellationtoken)
+        public async Task<IActionResult> Create(ContentViewModel contentViewModel, CancellationToken cancellationtoken)
         {
-            ModelState.Remove("Author");
-            ModelState.Remove("AuthorId");
             if (!ModelState.IsValid)
             {
-                return View(content);
+                return View(contentViewModel);
             }
-
             var userId = _userManager.GetUserId(User);
             if (Guid.TryParse(userId, out Guid currentUserId))
             {
-                await _contentService.CreateContentAsync(content, currentUserId, cancellationtoken);
+                await _contentService.CreateContentAsync(contentViewModel, currentUserId, cancellationtoken);
                 TempData["success"] = "Blog post published successfully!";
                 return RedirectToAction(nameof(Index));
             }
-
-            return View(content);
+            return View(contentViewModel);
         }
 
         [HttpGet("Blog/Edit/{id}")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit([FromRoute] Guid id, CancellationToken cancellationtoken)
         {
-
             var content = await _contentService.GetContentDetailsAsync(id, cancellationtoken);
 
             if (content == null)
@@ -79,31 +77,24 @@ namespace BlogManagementSystem.Controllers
                 TempData["ErrorMessage"] = "The requested article was not found.";
                 return RedirectToAction(nameof(Index));
             }
-
-
             return View(content);
         }
 
 
         [HttpPost("Blog/Edit/{id}")]
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> Edit(Guid id, Content content, CancellationToken cancellationtoken)
+        public async Task<IActionResult> Edit(Guid id, ContentViewModel contentViewModel, CancellationToken cancellationtoken)
         {
-            if (id != content.Id)
+            if (id != contentViewModel.Id)
             {
                 return BadRequest("ID mismatch");
             }
-
-            ModelState.Remove("Author");
-            ModelState.Remove("AuthorId");
-
             if (ModelState.IsValid)
             {
-                await _contentService.UpdateContentAsync(content, cancellationtoken);
+                await _contentService.UpdateContentAsync(contentViewModel, cancellationtoken);
                 return RedirectToAction(nameof(Index));
             }
-
-            return View(content);
+            return View(contentViewModel);
         }
 
         [HttpPost("Blog/Delete/{id}")]
@@ -111,13 +102,7 @@ namespace BlogManagementSystem.Controllers
         public async Task<IActionResult> DeleteConfirm(Guid id, CancellationToken cancellationtoken)
         {
             var content = await _contentService.GetContentDetailsAsync(id, cancellationtoken);
-
             var currentUserId = _userManager.GetUserId(User);
-            if (content.AuthorId.ToString() != currentUserId && !User.IsInRole("Admin"))
-            {
-                return Forbid();
-            }
-
             await _contentService.DeleteContentAsync(id, cancellationtoken);
             return RedirectToAction(nameof(Index));
         }

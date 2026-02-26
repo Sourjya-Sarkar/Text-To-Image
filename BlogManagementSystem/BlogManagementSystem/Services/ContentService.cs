@@ -1,7 +1,8 @@
 ﻿using Blog_Management_System.Repository.Interfaces;
 using Blog_Management_System.Services.Interfaces;
+using BlogManagementSystem.Helpers;
 using BlogManagementSystem.Models;
-using Ganss.Xss;
+using BlogManagementSystem.Views.ViewModel;
 using Microsoft.EntityFrameworkCore;
 
 namespace Blog_Management_System.Services
@@ -9,109 +10,105 @@ namespace Blog_Management_System.Services
     public class ContentService : IContentService
     {
         private readonly IContentRepository _contentRepository;
-        private readonly IHtmlSanitizer _htmlSanitizer;
-        public ContentService(IContentRepository contentRepository, IHtmlSanitizer htmlSanitizer)
+        private readonly Sanitizer _sanitizer;
+        public ContentService(IContentRepository contentRepository, Sanitizer sanitizer)
         {
             _contentRepository = contentRepository;
-            _htmlSanitizer = htmlSanitizer;
+            _sanitizer = sanitizer;
         }
         #region "Services"
-        public async Task<IEnumerable<Content>> GetContentAsync(CancellationToken cancellationToken)
+        public async Task<IEnumerable<ContentViewModel>> GetContentAsync(CancellationToken cancellationToken)
         {
-            return await _contentRepository.GetContentAll(cancellationToken);
+            var list = await _contentRepository.GetContentAll(cancellationToken);
+            return list.Select(c => new ContentViewModel
+            {
+                Id = c.Id,
+                Name = c.Name,
+                Header = c.Header,
+                Body = c.Body,
+                Footer = c.Footer
+            });
         }
-        public async Task<Content> GetContentDetailsAsync(Guid Id, CancellationToken cancellationToken)
+        public async Task<ContentViewModel> GetContentDetailsAsync(Guid Id, CancellationToken cancellationToken)
         {
-            return await _contentRepository.GetContentById(Id, cancellationToken);
+            var content = await _contentRepository.GetContentById(Id, cancellationToken);
+            if (content == null)
+                return null;
+
+            return new ContentViewModel
+            {
+                Id = content.Id,
+                Name = content.Name,
+                Header = content.Header,
+                Body = content.Body,
+                Footer = content.Footer
+            };
         }
-        public async Task<(List<Content> Items, int TotalCount)> GetPagedContentAsync(int pageNumber, int pageSize,
+        public async Task<(List<ContentViewModel> Items, int TotalCount, int ActualPage)> GetPagedContentAsync(int pageNumber, int pageSize,
             CancellationToken cancellationtoken)
         {
-            var query = _contentRepository.GetAllQuery();
+            var query = _contentRepository.GetAllAuthor();
 
             int totalCount = await query.CountAsync();
+            int actualPage = pageNumber;
+            if (pageNumber > totalCount || pageNumber < 1)
+            {
+                actualPage = 1;
+            }
             var items = await query
                 .OrderByDescending(c => c.Id)
-                .Skip((pageNumber - 1) * pageSize)
+                .Skip((actualPage - 1) * pageSize)
                 .Take(pageSize)
+                .Select(c => new ContentViewModel
+                {
+                    Id = c.Id,
+                    Name = c.Name,
+                    Header = c.Header,
+                    Body = c.Body,
+                    Footer = c.Footer
+                })
                 .ToListAsync(cancellationtoken);
 
-            return (items, totalCount);
+            return (items, totalCount, actualPage);
         }
-        public async Task CreateContentAsync(Content content, Guid currentUserId, CancellationToken cancellationToken)
+        public async Task CreateContentAsync(ContentViewModel contentViewModel, Guid currentUserId, CancellationToken cancellationToken)
         {
-            _htmlSanitizer.AllowedTags.Add("html");
-            _htmlSanitizer.AllowedTags.Add("head");
-            _htmlSanitizer.AllowedTags.Add("title");
-            _htmlSanitizer.AllowedTags.Add("body");
-            _htmlSanitizer.AllowedTags.Add("style");
-            _htmlSanitizer.AllowedTags.Add("link");
-            _htmlSanitizer.AllowedTags.Add("meta");
-            _htmlSanitizer.AllowedTags.Add("svg");
-            _htmlSanitizer.AllowedTags.Add("use");
-            _htmlSanitizer.AllowedTags.Add("img");
-
-            _htmlSanitizer.AllowedAttributes.Add("class");
-            _htmlSanitizer.AllowedAttributes.Add("id");
-            _htmlSanitizer.AllowedAttributes.Add("rel");
-            _htmlSanitizer.AllowedAttributes.Add("href");
-            _htmlSanitizer.AllowedAttributes.Add("src");
-            _htmlSanitizer.AllowedAttributes.Add("defer");
-            _htmlSanitizer.AllowedAttributes.Add("async");
-            _htmlSanitizer.AllowedAttributes.Add("property");
-            _htmlSanitizer.AllowedAttributes.Add("content");
-            _htmlSanitizer.AllowedAttributes.Add("charset");
-
-
-            //content.Header = _htmlSanitizer.Sanitize(content.Header);
-            content.Body = _htmlSanitizer.Sanitize(content.Body);
-
-            if (content.Id == Guid.Empty)
+            var content = new Content
             {
-                content.Id = Guid.NewGuid();
-            }
-
-            content.AuthorId = currentUserId;
-
+                Id = Guid.NewGuid(),
+                AuthorId = currentUserId,
+                Header = contentViewModel.Header,
+                Body = _sanitizer.Sanitize(contentViewModel.Body),
+                Footer = contentViewModel.Footer,
+                Name = contentViewModel.Name
+            };
             if (!string.IsNullOrWhiteSpace(content.Name))
             {
                 content.Name = content.Name.Trim().Replace(" ", "-").ToLower();
+            }
+            else
+            {
+                content.Name = "untitled-post";
             }
             await _contentRepository.AddContent(content, cancellationToken);
             await _contentRepository.SaveChangesAsync(cancellationToken);
         }
-        public async Task UpdateContentAsync(Content content, CancellationToken cancellationToken)
+        public async Task UpdateContentAsync(ContentViewModel contentViewModel, CancellationToken cancellationToken)
         {
-            _htmlSanitizer.AllowedTags.Add("html");
-            _htmlSanitizer.AllowedTags.Add("head");
-            _htmlSanitizer.AllowedTags.Add("title");
-            _htmlSanitizer.AllowedTags.Add("body");
-            _htmlSanitizer.AllowedTags.Add("style");
-            _htmlSanitizer.AllowedTags.Add("link");
-            _htmlSanitizer.AllowedTags.Add("meta");
-            _htmlSanitizer.AllowedTags.Add("svg");
-            _htmlSanitizer.AllowedTags.Add("use");
-            _htmlSanitizer.AllowedTags.Add("img");
+            var existingContent = await _contentRepository.GetContentById(contentViewModel.Id.Value, cancellationToken);
 
-            _htmlSanitizer.AllowedAttributes.Add("class");
-            _htmlSanitizer.AllowedAttributes.Add("id");
-            _htmlSanitizer.AllowedAttributes.Add("rel");
-            _htmlSanitizer.AllowedAttributes.Add("href");
-            _htmlSanitizer.AllowedAttributes.Add("src");
-            _htmlSanitizer.AllowedAttributes.Add("defer");
-            _htmlSanitizer.AllowedAttributes.Add("async");
-            _htmlSanitizer.AllowedAttributes.Add("property");
-            _htmlSanitizer.AllowedAttributes.Add("content");
-            _htmlSanitizer.AllowedAttributes.Add("charset");
-
-            // content.Header = _htmlSanitizer.Sanitize(content.Header);
-            content.Body = _htmlSanitizer.Sanitize(content.Body);
-
-            if (!string.IsNullOrWhiteSpace(content.Name))
+            if (existingContent == null)
             {
-                content.Name = content.Name.Trim().Replace(" ", "-").ToLower();
+                throw new Exception("Content not found");
             }
-            _contentRepository.UpdateContent(content);
+            existingContent.Header = contentViewModel.Header;
+            existingContent.Body = _sanitizer.Sanitize(contentViewModel.Body);
+            existingContent.Footer = contentViewModel.Footer;
+            if (!string.IsNullOrWhiteSpace(contentViewModel.Name))
+            {
+                existingContent.Name = contentViewModel.Name.Trim().Replace(" ", "-").ToLower();
+            }
+            _contentRepository.UpdateContent(existingContent);
             await _contentRepository.SaveChangesAsync(cancellationToken);
         }
         public async Task DeleteContentAsync(Guid Id, CancellationToken cancellationToken)

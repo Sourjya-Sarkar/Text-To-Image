@@ -1,72 +1,87 @@
-﻿@model BlogManagementSystem.Models.Content;
+﻿@model ContentViewModel;
 
 @{
-    ViewData["Title"] = "Edit Blog Content";
+	ViewData["Title"] = "Edit Blog Content";
 }
 
 <div class="container mt-5">
-    <div class="card shadow">
-        <div class="card-header bg-dark text-white">
-            <h3 class="mb-0">Edit Blog</h3>
-        </div>
-        <div class="card-body">
-            <form asp-action="Edit" method="post">
-                <input type="hidden" asp-for="Id" />
+	<div class="card shadow">
+		<div class="card-header bg-dark text-white">
+			<h3 class="mb-0">Edit Blog</h3>
+		</div>
+		<div class="card-body">
+			<form asp-action="Edit" method="post">
+				<input type="hidden" asp-for="Id" />
+				<div asp-validation-summary="All" class="text-danger"></div>
 
-                <input type="hidden" asp-for="AuthorId" />
-                <div asp-validation-summary="All" class="text-danger"></div>
+				<div class="col-md-6 mb-3">
+					<label asp-for="Name" class="form-label fw-bold">Name</label>
+					<input asp-for="Name" class="form-control" placeholder="Internal reference name..." />
+					<span asp-validation-for="Name" class="text-danger"></span>
+				</div>
 
-                <div class="col-md-6 mb-3">
-                    <label asp-for="Name" class="form-label fw-bold">Name</label>
-                    <input asp-for="Name" class="form-control" placeholder="Internal reference name..." />
-                    <span asp-validation-for="Name" class="text-danger"></span>
-                </div>
+				<div class="col-md-6 mb-3">
+					<label asp-for="Header" class="form-label fw-bold">Header</label>
 
-                <div class="col-md-6 mb-3">
-                    <label asp-for="Header" class="form-label fw-bold">Header</label>
-          
-                    <textarea asp-for="Header" class="form-control" rows="4">@Model.Header</textarea>
-                </div>
+					<textarea asp-for="Header" id="HeaderEditor" class="form-control" rows="4">@Model.Header</textarea>
+				</div>
 
-                <div class="mb-3">
-                    <label asp-for="Body" class="form-label fw-bold">Document Body</label>
-                    <textarea asp-for="Body" id="BodyEditor" class="form-control" rows="10">@Model.Body</textarea>
-                </div>
+				<div class="mb-3">
+					<label asp-for="Body" class="form-label fw-bold">Document Body</label>
+					<textarea asp-for="Body" id="BodyEditor" class="form-control" rows="10">@Model.Body</textarea>
+				</div>
 
-                <div class="mb-3">
-                    <label asp-for="Footer" class="form-label fw-bold">Footer (Optional)</label>
-                    <textarea asp-for="Footer" class="form-control" rows="2">@Model.Footer</textarea>
-                </div>
+				<div class="mb-3">
+					<label asp-for="Footer" class="form-label fw-bold">Footer (Optional)</label>
+					<textarea asp-for="Footer" class="form-control" rows="2">@Model.Footer</textarea>
+				</div>
 
-                <hr />
+				<hr />
 
-                <div class="d-flex gap-2">
-                    <button type="submit" onclick="console.log(document.querySelector('#BodyEditor').value)" class="btn-green">Save Project</button>
-                    <a asp-action="Index" class="btn-grey-static">Cancel</a>
-                </div>
-            </form>
-        </div>
-    </div>
+				<div class="d-flex gap-2">
+					<button type="submit" onclick="console.log(document.querySelector('#BodyEditor').value)" class="btn-green">Save Project</button>
+					<a asp-action="Index" class="btn-grey-static">Cancel</a>
+				</div>
+			</form>
+		</div>
+	</div>
 </div>
 
 @section Scripts {
-    <script src="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js"></script>
+	<script src="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js"></script>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
+	<script>
+		document.addEventListener("DOMContentLoaded", function() {
 
-            CKEDITOR.replace('BodyEditor', {
-                fullPage: true,         
-                allowedContent: true,    
-                height: 500,
-                    entities: false,
-        basicEntities: false,
-            
-                extraPlugins: 'justify,colorbutton,font',
+			CKEDITOR.replace('BodyEditor', {
+				fullPage: true,
+				allowedContent: true,
+				height: 500,
+					entities: false,
+		basicEntities: false,
 
-                startupMode: 'source'
-            });
-        });
-    </script>
+				extraPlugins: 'justify,colorbutton,font',
+
+				startupMode: 'source'
+			});
+		});
+			 CKEDITOR.replace('HeaderEditor', {
+						enterMode: CKEDITOR.ENTER_BR,
+						shiftEnterMode: CKEDITOR.ENTER_P,
+						autoParagraph: false,
+						allowedContent: true,
+						entities: false,
+						basicEntities: false,
+						height: 150,
+						toolbar: [
+							{ name: 'document', items: ['Source'] },
+							{ name: 'basicstyles', items: ['Bold', 'Italic', 'Underline', 'Strike'] },
+							{ name: 'paragraph', items: ['NumberedList', 'BulletedList'] },
+							{ name: 'links', items: ['Link', 'Unlink'] },
+							{ name: 'tools', items: ['Maximize'] }
+						]
+
+		});
+	</script>
 
 }

@@ -2,7 +2,10 @@ using Blog_Management_System.Repository;
 using Blog_Management_System.Repository.Interfaces;
 using Blog_Management_System.Services;
 using Blog_Management_System.Services.Interfaces;
+using BlogManagementSystem.CustomFilters;
 using BlogManagementSystem.Data;
+using BlogManagementSystem.Helpers;
+using BlogManagementSystem.Middleware;
 using BlogManagementSystem.Models;
 using BlogManagementSystem.Services;
 using BlogManagementSystem.Services.Interfaces;
@@ -18,8 +21,6 @@ builder.Services.AddDbContext<BlogManagementDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddHttpContextAccessor();
-
-builder.Services.AddTransient<IEmailSender, EmailSender>();
 
 builder.Services.AddIdentity<User, Role>(options =>
 {
@@ -38,10 +39,17 @@ builder.Services.ConfigureApplicationCookie(options =>
 #endregion
 
 #region "Service Registration"
+builder.Services.AddTransient<IEmailSender, EmailSender>();
 builder.Services.AddScoped<IRegisterService, RegisterService>();
-builder.Services.AddScoped<IAdminService,  AdminService>();
+builder.Services.AddScoped<IAdminService, AdminService>();
 builder.Services.AddScoped<IContentService, ContentService>();
-builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IProfileService, ProfileService>();
+builder.Services.AddScoped<IHtmlSanitizer, HtmlSanitizer>();
+builder.Services.AddScoped<Sanitizer>();
+builder.Services.AddControllersWithViews(options =>
+{
+    options.Filters.Add<LoggerFilter>();
+});
 #endregion
 
 #region "Repository Registration"
@@ -58,7 +66,7 @@ builder.Services.AddSwaggerGen(options =>
         Version = "v1"
     });
 });
-builder.Services.AddSingleton<IHtmlSanitizer, HtmlSanitizer>();
+
 #endregion
 
 var app = builder.Build();
@@ -93,7 +101,7 @@ else
     app.UseExceptionHandler("/Auth/Login");
     app.UseHsts();
 }
-
+app.UseMiddleware<CustomRoutingSplit>();
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
@@ -107,6 +115,9 @@ app.MapControllers();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Auth}/{action=Dashboard}/{id?}");
+//app.MapControllerRoute(
+//    name: "Home",
+//        pattern: "{controller=Blog}/{action=Index}/{id?}");
 
 #endregion
 

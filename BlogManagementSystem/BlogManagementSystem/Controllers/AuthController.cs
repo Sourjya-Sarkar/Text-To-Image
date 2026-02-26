@@ -30,10 +30,10 @@ namespace BlogManagementSystem.Controllers
         }
 
         [HttpGet]
-        [AllowAnonymous] 
+        [AllowAnonymous]
         public IActionResult Login()
         {
-         
+
             if (User.Identity != null && User.Identity.IsAuthenticated)
             {
                 return RedirectToAction("Dashboard", "Auth");
