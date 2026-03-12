@@ -1,14 +1,12 @@
 using Blog_Management_System.Repository;
-using Blog_Management_System.Repository.Interfaces;
 using Blog_Management_System.Services;
-using Blog_Management_System.Services.Interfaces;
 using BlogManagementSystem.CustomFilters;
 using BlogManagementSystem.Data;
 using BlogManagementSystem.Helpers;
+using BlogManagementSystem.Interfaces;
 using BlogManagementSystem.Middleware;
 using BlogManagementSystem.Models;
 using BlogManagementSystem.Services;
-using BlogManagementSystem.Services.Interfaces;
 using Ganss.Xss;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;

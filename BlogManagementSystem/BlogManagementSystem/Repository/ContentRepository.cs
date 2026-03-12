@@ -1,5 +1,5 @@
-﻿using Blog_Management_System.Repository.Interfaces;
-using BlogManagementSystem.Data;
+﻿using BlogManagementSystem.Data;
+using BlogManagementSystem.Interfaces;
 using BlogManagementSystem.Models;
 using Microsoft.EntityFrameworkCore;
 

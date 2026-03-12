@@ -1,5 +1,5 @@
-﻿using BlogManagementSystem.Models;
-using BlogManagementSystem.Services.Interfaces;
+﻿using BlogManagementSystem.Interfaces;
+using BlogManagementSystem.Models;
 using Microsoft.AspNetCore.Identity;
 
 namespace BlogManagementSystem.Services

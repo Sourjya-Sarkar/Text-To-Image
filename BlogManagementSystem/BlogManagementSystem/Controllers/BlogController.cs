@@ -1,12 +1,13 @@
-﻿using Blog_Management_System.Services.Interfaces;
+﻿using BlogManagementSystem.Interfaces;
 using BlogManagementSystem.Models;
-using BlogManagementSystem.Views.ViewModel;
+using BlogManagementSystem.ViewModel;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BlogManagementSystem.Controllers
 {
+    // [Route("Blog")]
     public class BlogController : Controller
     {
         private readonly IContentService _contentService;
@@ -18,7 +19,7 @@ namespace BlogManagementSystem.Controllers
         }
 
         [Authorize]
-
+        // [Route("Index")]
         public async Task<IActionResult> Index(int page = 1, CancellationToken cancellationtoken = default)
         {
             int pageSize = 5;
@@ -33,6 +34,7 @@ namespace BlogManagementSystem.Controllers
         }
 
         [Authorize]
+        //[Route("Details")]
         public async Task<IActionResult> Details(Guid Id, CancellationToken cancellationToken)
         {
             var content = await _contentService.GetContentDetailsAsync(Id, cancellationToken);
@@ -99,6 +101,7 @@ namespace BlogManagementSystem.Controllers
 
         [HttpPost("Blog/Delete/{id}")]
         [Authorize(Roles = "Admin")]
+
         public async Task<IActionResult> DeleteConfirm(Guid id, CancellationToken cancellationtoken)
         {
             var content = await _contentService.GetContentDetailsAsync(id, cancellationtoken);

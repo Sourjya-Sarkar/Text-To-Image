@@ -1,12 +1,13 @@
 ﻿using BlogManagementSystem.DTO;
+using BlogManagementSystem.Interfaces;
 using BlogManagementSystem.Models;
-using BlogManagementSystem.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BlogManagementSystem.Controllers
 {
+    //  [Route("Auth")]
     public class AuthController : Controller
     {
         private readonly IRegisterService _registerService;
@@ -120,6 +121,7 @@ namespace BlogManagementSystem.Controllers
 
         [HttpGet]
         [Authorize]
+        //    [Route("Dashboard")]
         public IActionResult Dashboard()
         {
             if (!User.Identity.IsAuthenticated)

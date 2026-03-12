@@ -1,8 +1,7 @@
-﻿using Blog_Management_System.Repository.Interfaces;
-using Blog_Management_System.Services.Interfaces;
-using BlogManagementSystem.Helpers;
+﻿using BlogManagementSystem.Helpers;
+using BlogManagementSystem.Interfaces;
 using BlogManagementSystem.Models;
-using BlogManagementSystem.Views.ViewModel;
+using BlogManagementSystem.ViewModel;
 using Microsoft.EntityFrameworkCore;
 
 namespace Blog_Management_System.Services
@@ -49,7 +48,7 @@ namespace Blog_Management_System.Services
         {
             var query = _contentRepository.GetAllAuthor();
 
-            int totalCount = await query.CountAsync();
+            int totalCount = await query.CountAsync() + 1;
             int actualPage = pageNumber;
             if (pageNumber > totalCount || pageNumber < 1)
             {

@@ -1,0 +1,270 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|c:\\users\\sourj\\source\\repos\\repo-intern\\text-to-image\\text-to-image\\services\\generatedimageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|solutionrelative:text-to-image\\services\\generatedimageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|c:\\users\\sourj\\source\\repos\\repo-intern\\text-to-image\\text-to-image\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|solutionrelative:text-to-image\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|c:\\users\\sourj\\source\\repos\\repo-intern\\text-to-image\\text-to-image\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|solutionrelative:text-to-image\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|c:\\users\\sourj\\source\\repos\\repo-intern\\text-to-image\\text-to-image\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|solutionrelative:text-to-image\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|c:\\users\\sourj\\source\\repos\\repo-intern\\text-to-image\\text-to-image\\models\\imageviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|solutionrelative:text-to-image\\models\\imageviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|c:\\users\\sourj\\source\\repos\\repo-intern\\text-to-image\\text-to-image\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|solutionrelative:text-to-image\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|c:\\users\\sourj\\source\\repos\\repo-intern\\text-to-image\\text-to-image\\services\\dropdownservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|solutionrelative:text-to-image\\services\\dropdownservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|c:\\users\\sourj\\source\\repos\\repo-intern\\text-to-image\\text-to-image\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|solutionrelative:text-to-image\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|c:\\users\\sourj\\source\\repos\\repo-intern\\text-to-image\\text-to-image\\interface\\igeneratedimageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|solutionrelative:text-to-image\\interface\\igeneratedimageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|c:\\users\\sourj\\source\\repos\\repo-intern\\text-to-image\\text-to-image\\interface\\idropdownservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|solutionrelative:text-to-image\\interface\\idropdownservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|c:\\users\\sourj\\source\\repos\\repo-intern\\text-to-image\\text-to-image\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|solutionrelative:text-to-image\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|c:\\users\\sourj\\source\\repos\\repo-intern\\text-to-image\\text-to-image\\.gitignore||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|solutionrelative:text-to-image\\.gitignore||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|c:\\users\\sourj\\source\\repos\\repo-intern\\text-to-image\\text-to-image\\text-to-image.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|solutionrelative:text-to-image\\text-to-image.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|c:\\users\\sourj\\source\\repos\\repo-intern\\text-to-image\\text-to-image\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{2EA6C460-4278-422D-BC2F-988AAE929876}|Text-To-Image\\Text-To-Image.csproj|solutionrelative:text-to-image\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Text-To-Image\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Text-To-Image\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAFQAAAAAAAAAAADgv1wAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T09:57:53.961Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Text-To-Image\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Text-To-Image\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-01T12:56:04.949Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GeneratedImageService.cs",
+              "DocumentMoniker": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Services\\GeneratedImageService.cs",
+              "RelativeDocumentMoniker": "Text-To-Image\\Services\\GeneratedImageService.cs",
+              "ToolTip": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Services\\GeneratedImageService.cs",
+              "RelativeToolTip": "Text-To-Image\\Services\\GeneratedImageService.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAQwC4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T04:50:33.893Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "DropdownService.cs",
+              "DocumentMoniker": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Services\\DropdownService.cs",
+              "RelativeDocumentMoniker": "Text-To-Image\\Services\\DropdownService.cs",
+              "ToolTip": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Services\\DropdownService.cs",
+              "RelativeToolTip": "Text-To-Image\\Services\\DropdownService.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAADkAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-01T12:56:45.848Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "Text-To-Image\\Views\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "Text-To-Image\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-27T10:18:09.924Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ImageViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Models\\ImageViewModel.cs",
+              "RelativeDocumentMoniker": "Text-To-Image\\Models\\ImageViewModel.cs",
+              "ToolTip": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Models\\ImageViewModel.cs",
+              "RelativeToolTip": "Text-To-Image\\Models\\ImageViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwBAAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-01T13:03:05.235Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Program.cs",
+              "RelativeDocumentMoniker": "Text-To-Image\\Program.cs",
+              "ToolTip": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Program.cs",
+              "RelativeToolTip": "Text-To-Image\\Program.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAEwCEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T10:52:32.686Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "Text-To-Image\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Properties\\launchSettings.json",
+              "RelativeToolTip": "Text-To-Image\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-03-04T05:41:01.163Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "IDropdownService.cs",
+              "DocumentMoniker": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Interface\\IDropdownService.cs",
+              "RelativeDocumentMoniker": "Text-To-Image\\Interface\\IDropdownService.cs",
+              "ToolTip": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Interface\\IDropdownService.cs",
+              "RelativeToolTip": "Text-To-Image\\Interface\\IDropdownService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-01T12:54:57.286Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "IGeneratedImageService.cs",
+              "DocumentMoniker": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Interface\\IGeneratedImageService.cs",
+              "RelativeDocumentMoniker": "Text-To-Image\\Interface\\IGeneratedImageService.cs",
+              "ToolTip": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Interface\\IGeneratedImageService.cs",
+              "RelativeToolTip": "Text-To-Image\\Interface\\IGeneratedImageService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T04:39:17.997Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\appsettings.json",
+              "RelativeDocumentMoniker": "Text-To-Image\\appsettings.json",
+              "ToolTip": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\appsettings.json",
+              "RelativeToolTip": "Text-To-Image\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-27T10:53:03.204Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": ".gitignore",
+              "DocumentMoniker": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\.gitignore",
+              "RelativeDocumentMoniker": "Text-To-Image\\.gitignore",
+              "ToolTip": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\.gitignore",
+              "RelativeToolTip": "Text-To-Image\\.gitignore",
+              "ViewState": "AgIAAAkAAAAAAAAAAADwvycAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-03-04T07:06:39.737Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Text-To-Image.csproj",
+              "DocumentMoniker": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Text-To-Image.csproj",
+              "RelativeDocumentMoniker": "Text-To-Image\\Text-To-Image.csproj",
+              "ToolTip": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Text-To-Image.csproj",
+              "RelativeToolTip": "Text-To-Image\\Text-To-Image.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-03-01T12:54:05.502Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "Text-To-Image\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "Text-To-Image\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-03-02T05:37:13.847Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

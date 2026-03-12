@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc.Filters;
+using System.Diagnostics;
 
 namespace BlogManagementSystem.CustomFilters
 {
@@ -9,9 +10,10 @@ namespace BlogManagementSystem.CustomFilters
             var logger = context.RouteData;
             foreach (var value in logger.Values)
             {
+                Debug.WriteLine($"{value.Key}: {value.Value}");
                 Console.WriteLine($"{value.Key}: {value.Value}");
             }
-            Console.WriteLine(logger);
+
         }
     }
 }

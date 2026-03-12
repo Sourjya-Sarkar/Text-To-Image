@@ -1,4 +1,5 @@
-﻿
+﻿using System.Diagnostics;
+
 namespace BlogManagementSystem.Middleware
 {
     public class CustomRoutingSplit
@@ -12,6 +13,8 @@ namespace BlogManagementSystem.Middleware
         {
             var path = context.Request.Path.Value.Split('/');
             Console.WriteLine(path);
+            Debug.WriteLine(string.Join("", "", path));
+
             await _next(context);
 
         }

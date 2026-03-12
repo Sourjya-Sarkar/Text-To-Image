@@ -1,6 +1,6 @@
 ﻿using BlogManagementSystem.DTO;
+using BlogManagementSystem.Interfaces;
 using BlogManagementSystem.Models;
-using BlogManagementSystem.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
