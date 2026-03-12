@@ -16,7 +16,7 @@ x86/
 [Oo]bj/
 
 # Visual Studio 2015/2017/2019/2022 cache/options directory
-.vs/
+.vs
 
 ## -- ASP.NET Core --
 # Development environment settings

@@ -99,8 +99,7 @@
               "RelativeToolTip": "Text-To-Image\\Views\\Home\\Index.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAEYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-01T12:56:04.949Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-01T12:56:04.949Z"
             },
             {
               "$type": "Document",
@@ -110,7 +109,7 @@
               "RelativeDocumentMoniker": "Text-To-Image\\Services\\GeneratedImageService.cs",
               "ToolTip": "C:\\Users\\sourj\\source\\repos\\repo-intern\\Text-To-Image\\Text-To-Image\\Services\\GeneratedImageService.cs",
               "RelativeToolTip": "Text-To-Image\\Services\\GeneratedImageService.cs",
-              "ViewState": "AgIAABYAAAAAAAAAAAAQwC4AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-02T04:50:33.893Z",
               "EditorCaption": ""
@@ -125,8 +124,7 @@
               "RelativeToolTip": "Text-To-Image\\Services\\DropdownService.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAAADkAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-01T12:56:45.848Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-01T12:56:45.848Z"
             },
             {
               "$type": "Document",
@@ -138,8 +136,7 @@
               "RelativeToolTip": "Text-To-Image\\Views\\_ViewImports.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-02-27T10:18:09.924Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T10:18:09.924Z"
             },
             {
               "$type": "Document",
@@ -151,8 +148,7 @@
               "RelativeToolTip": "Text-To-Image\\Models\\ImageViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwBAAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-01T13:03:05.235Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-01T13:03:05.235Z"
             },
             {
               "$type": "Document",
@@ -164,8 +160,7 @@
               "RelativeToolTip": "Text-To-Image\\Program.cs",
               "ViewState": "AgIAABgAAAAAAAAAAAAEwCEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T10:52:32.686Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T10:52:32.686Z"
             },
             {
               "$type": "Document",
@@ -177,8 +172,7 @@
               "RelativeToolTip": "Text-To-Image\\Properties\\launchSettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-03-04T05:41:01.163Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-04T05:41:01.163Z"
             },
             {
               "$type": "Document",
@@ -226,7 +220,8 @@
               "RelativeToolTip": "Text-To-Image\\.gitignore",
               "ViewState": "AgIAAAkAAAAAAAAAAADwvycAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-03-04T07:06:39.737Z"
+              "WhenOpened": "2026-03-04T07:06:39.737Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
