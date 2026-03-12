@@ -1,0 +1,40 @@
+﻿## -- Visual Studio --
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Dd]ebugee/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio 2015/2017/2019/2022 cache/options directory
+.vs/
+
+## -- ASP.NET Core --
+# Development environment settings
+appsettings.Development.json
+
+# Local user secrets
+UserSecretsId
+
+## -- NuGet --
+# Restore artifacts
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## -- Operating System --
+# Windows thumbnails
+Thumbs.db
+ehthumbs.db
+
+# macOS files
+.DS_Store

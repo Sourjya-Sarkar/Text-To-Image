@@ -1,0 +1,83 @@
+﻿@model ImageViewModel
+@inject IDropdownService DropdownProvider
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Text to Image Generator";
+}
+
+<h1>Text to Image Generator</h1>
+
+<form asp-action="Index" method="post" autocomplete="off">
+    <div>
+        <label asp-for="Text">Enter Your Text:</label>
+        <input type="text" asp-for="Text" maxlength="100" autocomplete="off" />
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="Font">Font Style:</label>
+        <select asp-for="Font" asp-items="DropdownProvider.GetFontOptions()">
+        </select>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="Size">Font Size:</label>
+        <select asp-for="Size" asp-items="DropdownProvider.GetFontSizeOptions()">
+        </select>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="Color">Text Color:</label>
+        <select asp-for="Color" asp-items="DropdownProvider.GetColorOptions()">
+        </select>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="Alignment">Alignment:</label>
+        <select asp-for="Alignment" asp-items="DropdownProvider.GetAlignmentOptions()">
+        </select>
+    </div>
+
+    <br />
+    
+    <div>
+        <label asp-for="Position">Position:</label>
+        <select asp-for="Position" asp-items="DropdownProvider.GetPositionOptions()">
+        </select>
+    </div>
+
+    <br />
+
+    <div>
+        <button type="submit">Generate Image</button>
+    </div>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.GeneratedImage))
+{
+    <div class="image-frame" style="border: 3px solid #000; padding: 10px; border-radius: 4px; display: inline-block; max-width: 100%;">
+        <div class="image-scroll-box" style="overflow-x: auto; max-width: 100%;">
+                <img id="resultImage" src="@Model.GeneratedImage" style="display: block; height: auto; min-width: 600px;" />
+        </div>
+    </div>
+}
+
+@* @section Scripts {
+    <script>
+        if (window.history.replaceState) {
+                  console.log("working1");
+        if (performance.navigation.type === 1) {
+                    window.location.href = window.location.origin + window.location.pathname;
+                    console.log("working");
+                }
+        }
+    </script>
+} *@
